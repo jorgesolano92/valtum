@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="25px" height="24px" viewBox="0 0 25 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>BF1CF11E-63F2-4716-A46F-7836CBFFE86E</title>
+    <defs>
+        <filter id="filter-1">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.141157 0 0 0 0 0.156884 0 0 0 0 0.388184 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+        <path d="M20.75,5.12499997 L20.75,18.875 C20.75,19.9101563 19.9101563,20.75 18.875,20.75 L15.5429688,20.75 L15.5429688,13.828125 L17.9101563,13.828125 L18.25,11.1875 L15.5429688,11.1875 L15.5429688,9.49999999 C15.5429688,8.73437498 15.7539063,8.21484373 16.8515625,8.21484373 L18.25,8.21484373 L18.25,5.85546872 C18.0078125,5.82421872 17.1796875,5.74999996 16.2109375,5.74999996 C14.1953125,5.74999996 12.8125,6.98046872 12.8125,9.24218749 L12.8125,11.1914062 L10.4375,11.1914062 L10.4375,13.8320313 L12.8164063,13.8320313 L12.8164063,20.75 L5.12499997,20.75 C4.08984371,20.75 3.24999996,19.9101563 3.24999996,18.875 L3.24999996,5.12499997 C3.24999996,4.08984371 4.08984371,3.24999996 5.12499997,3.24999996 L18.875,3.24999996 C19.9101563,3.24999996 20.75,4.08984371 20.75,5.12499997 Z" id="path-2"></path>
+        <filter id="filter-4">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 0 1.000000 0 0 0 1.000000 0"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="OPORTUNALIA" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="01.6-Actualidad-" transform="translate(-1204.000000, -1483.000000)">
+            <g id="Group" transform="translate(1038.000000, 1427.000000)" filter="url(#filter-1)">
+                <g transform="translate(98.000000, 56.000000)">
+                    <g id="icon/facebook-square" transform="translate(68.571429, 0.000000)">
+                        <mask id="mask-3" fill="white">
+                            <use xlink:href="#path-2"></use>
+                        </mask>
+                        <g id="facebook-square"></g>
+                        <g filter="url(#filter-4)" id="🎨-color">
+                            <g mask="url(#mask-3)">
+                                <g transform="translate(0.000000, 0.000000)" fill="#000000" id="🎨-Color">
+                                    <rect x="0" y="0" width="24" height="24"></rect>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,1 @@
+import{a as p}from"./chunk-CZ7WGHWN.js";import{C as i,Ma as e,Zd as n,gc as m,x as r}from"./chunk-KBQ5BUX2.js";var c=[{path:"",component:p,pathMatch:"full"}],M=(()=>{let t=class t{};t.\u0275fac=function(f){return new(f||t)},t.\u0275mod=i({type:t}),t.\u0275inj=r({imports:[e,m.forChild(c),n]});let o=t;return o})();export{M as PasswordResetModule,c as routes};

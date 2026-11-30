@@ -1,0 +1,1 @@
+import{w as a}from"./chunk-7CFISYWD.js";var i=(()=>{let t=class t{constructor(){}trackEvent(r,o,n){gtag("event",r,{event_category:n,event_label:r,value:o})}};t.\u0275fac=function(o){return new(o||t)},t.\u0275prov=a({token:t,factory:t.\u0275fac,providedIn:"root"});let e=t;return e})();export{i as a};

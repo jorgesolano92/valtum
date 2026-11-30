@@ -1,0 +1,66 @@
+
+/* @font-face{
+	font-family: "Roboto-Medium";
+	src: url("./Roboto-Medium.ttf") format("truetype");
+	font-weight: normal;
+	font-style: normal;
+} */
+
+body {
+	font-family: "Roboto-Medium", sans-serif;
+	font-size: 16px;
+	margin: 10px;
+	width: 100%;
+}
+
+.page-break { page-break-after: always; }
+.float-left { float: left; }
+.float-right { float: right; }
+.float-center { float: center; }
+.clearfix::after { content: ""; clear: both; display: table; }
+
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.font-bold { font-weight: bold; }
+.uppercase { text-transform: uppercase }
+
+.text-cyan { color: rgb(33, 182, 176); }
+.text-navy { color: rgb(36, 40, 99); }
+.border-right-cyan  { border-right: 3px solid rgb(33, 182, 176); }
+.border-right-navy  { border-right: 3px solid rgb(36, 40, 99); }
+
+.bg-cyan { color: rgb(255, 255, 255); background-color: rgb(33, 182, 176); }
+.bg-navy { color: rgb(255, 255, 255); background-color: rgb(36, 40, 99); }
+.bg-formgray { background-color: rgb(243, 244, 243); }
+.bg-formblue { background-color: rgb(222, 234, 246); }
+
+h1.title { margin-top: 40px; font-size: 25px; }
+.section-title { padding-bottom: 5px; border-bottom: 2px solid rgb(33, 182, 176); margin-bottom: 15px; }
+
+.main-auction-image--wrapper { width: 100%; text-align: center; }
+.main-auction-image { max-width: 94%; max-height: 520px; margin-top: 15px; margin-right: 10px; margin-left: 10px; margin-bottom: 20px; object-fit: contain; }
+img.auction-image { width: 30%; max-height: 250px; margin: 10px; object-fit: contain; }
+
+.separation { margin-top: 30px; margin-bottom: 30px; }
+
+table thead tr th, table tbody tr td { padding: 10px; }
+
+.blurb-image { float: left; margin-right: 20px; width: 60px; }
+.blurb-info { float: left; margin-top: 5px; }
+.blurb-label { }
+.blurb-data { margin-top: 8px; }
+
+.table-image { float: left; margin-right: 20px; width: 60px; }
+.table-label { float: left; margin-top: 20px; }
+.image-center{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 50%;
+}
+
+.favicon-center{
+	margin:auto;
+	text-align:center;
+}
