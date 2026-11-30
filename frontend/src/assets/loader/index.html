@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valtum · Animación de carga</title>
+  <script src="valtum-loader.js" defer></script>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#203449;font-family:Arial,sans-serif}main{max-width:1100px;margin:auto;padding:56px 28px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #deded6;padding-bottom:24px}.brand{font-size:21px;letter-spacing:5px}.tag{font-size:11px;letter-spacing:2px;color:#7d806f}h1{font-size:clamp(30px,5vw,52px);font-weight:400;margin:52px 0 12px;letter-spacing:-2px}.intro{color:#727b80;line-height:1.6;margin-bottom:36px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:white;border:1px solid #e7e7e0;border-radius:18px;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}.dark{background:#101e2d;border-color:#101e2d;color:#eee8d9}.caption{font-size:11px;text-transform:uppercase;letter-spacing:3px;color:#89918f}.row{margin-top:20px;padding:30px;background:#ecebe5;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:20px}.button{display:flex;align-items:center;gap:12px;background:white;padding:15px 24px;border-radius:8px;font-size:14px}.detail{font-size:13px;color:#747d81;line-height:1.6}footer{font-size:12px;color:#828880;margin-top:32px}@media(max-width:600px){.grid{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}.tag{display:none}}
+  </style>
+</head>
+<body><main>
+  <header><div class="brand">VALTUM</div><div class="tag">IDENTIDAD EN MOVIMIENTO</div></header>
+  <h1>Una espera con identidad.</h1>
+  <p class="intro">La V respira suavemente mientras un reflejo recorre sus dos trazos.</p>
+  <div class="grid">
+    <section class="card"><valtum-loader style="--valtum-loader-size:120px"></valtum-loader><span class="caption">Cargando</span></section>
+    <section class="card dark"><valtum-loader style="--valtum-loader-size:120px;filter:drop-shadow(0 1px 1px rgba(255,255,255,.25))"></valtum-loader><span class="caption">Cargando</span></section>
+  </div>
+  <div class="row"><div><strong>También en pequeño</strong><p class="detail">Un movimiento discreto para acciones y consultas.</p></div><div class="button"><valtum-loader style="--valtum-loader-size:26px"></valtum-loader>Buscando activos…</div></div>
+  <footer>Ciclo de 2,4 segundos · Fondo transparente · Adaptable a cada tamaño · Respeta la preferencia de movimiento reducido</footer>
+</main></body></html>

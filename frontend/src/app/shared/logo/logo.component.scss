@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+  overflow: visible;
+
+  img {
+    display: block;
+    width: auto;
+    height: 44px;
+    max-height: 44px;
+    max-width: min(260px, 42vw);
+    object-fit: contain;
+    object-position: left center;
+  }
+}
+
+@media (max-width: 959px) {
+  .logo img {
+    height: 36px;
+    max-height: 36px;
+    max-width: min(180px, 48vw);
+  }
+}

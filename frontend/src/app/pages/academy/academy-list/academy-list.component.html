@@ -1,0 +1,116 @@
+<section class="va-page">
+  <div class="va-hero">
+    <div class="va-hero-copy">
+      <span class="va-eyebrow">VALTUM ACADEMY</span>
+      <h1>{{ heroTitle }}</h1>
+      <p>{{ heroSubtitle }}</p>
+      <div class="va-hero-cta">
+        <button type="button" class="va-btn-gold" (click)="onStartFree()">Empezar gratis</button>
+        <span>Con email o Google</span>
+      </div>
+      <div class="va-hero-actions" *ngIf="academyService.isAuthenticated() || userService.isLoggedIn">
+        <button type="button" class="va-link" (click)="goToMyCourses()">Mis cursos</button>
+      </div>
+      <div class="va-hero-actions" *ngIf="!academyService.isAuthenticated() && !userService.isLoggedIn">
+        <button type="button" class="va-link" (click)="goToLogin()">Acceder</button>
+      </div>
+    </div>
+
+    <aside class="va-path">
+      <span class="va-path-label">RUTA RECOMENDADA</span>
+      <strong>De cero a su primera inversión</strong>
+      <div class="va-path-step" *ngFor="let step of recommendedPath; let i = index">
+        <span class="va-path-num" [class.is-open]="!step.done">{{ i + 1 }}</span>
+        <span class="va-path-title">{{ step.title }}</span>
+        <span class="va-path-time">{{ step.duration }}</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="va-toolbar" id="academy-courses">
+    <div class="va-chips">
+      <button type="button"
+              class="va-chip"
+              [class.is-active]="!activeCategory"
+              (click)="onCategorySelect(null)">Todos</button>
+      <button type="button"
+              class="va-chip"
+              *ngFor="let cat of categories"
+              [class.is-active]="activeCategory === cat"
+              (click)="onCategorySelect(cat)">{{ cat }}</button>
+    </div>
+    <label class="va-search">
+      <input type="search"
+             [(ngModel)]="searchTerm"
+             (ngModelChange)="onSearchInput()"
+             placeholder="Buscar cursos" />
+      <span aria-hidden="true">⌕</span>
+    </label>
+  </div>
+
+  <div class="va-loading" *ngIf="loading">Cargando cursos…</div>
+
+  <div class="va-grid" *ngIf="!loading">
+    <article class="va-card" *ngFor="let course of paginatedCourses" (click)="goToCourse(course.id)">
+      <div class="va-card-media">
+        <img *ngIf="course.thumbnail_url" [src]="course.thumbnail_url" [alt]="course.title" />
+        <div *ngIf="!course.thumbnail_url" class="va-card-ph"></div>
+        <span class="va-card-badge">{{ courseCategory(course) }}</span>
+      </div>
+      <div class="va-card-body">
+        <strong>{{ course.title }}</strong>
+        <span class="va-card-blurb">{{ courseBlurb(course) }}</span>
+        <div class="va-card-foot">
+          <span>{{ courseMeta(course) }}</span>
+          <span class="va-card-price">{{ course.is_free !== false ? 'Gratis' : ((course.price || 0) | currency:'EUR':'symbol':'1.0-0') }}</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="va-empty" *ngIf="!loading && !paginatedCourses?.length">
+    No hay cursos con estos filtros.
+  </div>
+
+  <div class="va-pager" *ngIf="totalPages > 1">
+    <button type="button" (click)="previousPage()" [disabled]="currentPage <= 1">← Anterior</button>
+    <span>{{ currentPage }} / {{ totalPages }}</span>
+    <button type="button" (click)="nextPage()" [disabled]="currentPage >= totalPages">Siguiente →</button>
+  </div>
+
+  <div class="va-how-head">
+    <h2>Cómo funciona la Academy</h2>
+    <span>Todo el contenido es abierto. Al registrarse, guardamos su progreso y le avisamos de cada curso nuevo.</span>
+  </div>
+  <div class="va-how">
+    <article *ngFor="let step of howItWorks; let i = index">
+      <span class="va-step-label">PASO {{ i + 1 }}</span>
+      <strong>{{ step.title }}</strong>
+      <p>{{ step.text }}</p>
+    </article>
+  </div>
+
+  <div class="va-signup" *ngIf="!userService.isLoggedIn && !academyService.isAuthenticated()">
+    <div>
+      <strong>Acceda a su área de formación</strong>
+      <span>Seguimiento de cursos, acceso prioritario a nuevos contenidos y a oportunidades de inversión. Cree su cuenta con email o Google.</span>
+    </div>
+    <div class="va-signup-actions">
+      <button type="button" class="va-btn-navy" (click)="onCreateAccount()">Crear cuenta</button>
+      <button type="button" class="va-google" (click)="onGoogleClick()" [disabled]="googleLoading">
+        <span class="va-g">G</span>
+        Continuar con Google
+      </button>
+    </div>
+  </div>
+
+  <div class="va-faq">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details *ngFor="let faq of faqs" [attr.open]="faq.open ? true : null">
+        <summary><span>{{ faq.q }}</span><span>+</span></summary>
+        <p>{{ faq.a }}</p>
+      </details>
+    </div>
+  </div>
+</section>

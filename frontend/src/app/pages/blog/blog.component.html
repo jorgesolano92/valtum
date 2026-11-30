@@ -1,0 +1,82 @@
+<div class="blog-page">
+  <div class="theme-container">
+    <header class="blog-hero">
+      <div class="blog-hero-copy">
+        <span class="blog-eyebrow">ACTUALIDAD</span>
+        <h1>Análisis y criterio para invertir en activos</h1>
+        <p>
+          Guías, casos prácticos y novedades normativas elaborados por el equipo jurídico de
+          {{ brand.name }}.
+        </p>
+      </div>
+      <label class="blog-search" *ngIf="blog?.length">
+        <input
+          type="search"
+          [value]="searchQuery"
+          (input)="searchQuery = $any($event.target).value"
+          placeholder="Buscar artículos"
+          aria-label="Buscar artículos"
+        />
+        <span aria-hidden="true">⌕</span>
+      </label>
+    </header>
+
+    <div *ngIf="loading" class="blog-empty">Cargando…</div>
+    <div *ngIf="!loading && message" class="blog-empty">{{ message }}</div>
+
+    <ng-container *ngIf="!loading && filteredBlog?.length">
+      <a
+        class="blog-featured"
+        *ngIf="featured as post"
+        [routerLink]="['/blog/post', post.guid]"
+      >
+        <div class="blog-featured-media" *ngIf="postImage(post) as img; else featuredPlaceholder">
+          <img [src]="img" [alt]="post.title" />
+        </div>
+        <ng-template #featuredPlaceholder>
+          <div class="blog-featured-media blog-featured-media--empty"></div>
+        </ng-template>
+        <div class="blog-featured-body">
+          <div class="blog-meta">
+            <span class="blog-meta-cat">DESTACADO</span>
+            <span>·</span>
+            <span>{{ formatDate(post.created_at || post.publish_date || post.show_date) }}</span>
+          </div>
+          <h2>{{ post.title }}</h2>
+          <p *ngIf="excerpt(post.content) as text">{{ text }}</p>
+          <div class="blog-featured-footer">
+            <div class="blog-author">
+              <span class="blog-author-mark">V</span>
+              <div>
+                <strong>Equipo jurídico</strong>
+                <span>Lectura</span>
+              </div>
+            </div>
+            <span class="blog-read">Leer artículo →</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="blog-grid">
+        <article class="blog-card" *ngFor="let post of gridPosts">
+          <a [routerLink]="['/blog/post', post.guid]" class="blog-card-media" *ngIf="postImage(post) as img; else cardPh">
+            <img [src]="img" [alt]="post.title" />
+          </a>
+          <ng-template #cardPh>
+            <a [routerLink]="['/blog/post', post.guid]" class="blog-card-media blog-card-media--empty"></a>
+          </ng-template>
+          <div class="blog-meta">
+            <span class="blog-meta-cat">{{ brand.preloaderLabel | uppercase }}</span>
+            <span>·</span>
+            <span>{{ formatDate(post.created_at || post.publish_date || post.show_date) }}</span>
+          </div>
+          <h2 class="blog-card-title">
+            <a [routerLink]="['/blog/post', post.guid]">{{ post.title }}</a>
+          </h2>
+          <p class="blog-card-excerpt" *ngIf="excerpt(post.content) as text">{{ text }}</p>
+          <a class="blog-card-link" [routerLink]="['/blog/post', post.guid]">Leer artículo →</a>
+        </article>
+      </div>
+    </ng-container>
+  </div>
+</div>

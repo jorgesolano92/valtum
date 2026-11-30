@@ -1,0 +1,106 @@
+.valtum-footer {
+  background: #fff;
+  border-top: 1px solid #e4e7ec;
+  color: #5a6478;
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+.valtum-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px clamp(20px, 4vw, 48px) 32px;
+}
+
+.valtum-footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #e4e7ec;
+}
+
+.valtum-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.valtum-footer-tagline {
+  margin: 0;
+  font-size: 14px;
+  color: #5a6478;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.valtum-footer h2 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a2438;
+}
+
+.valtum-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.valtum-footer a {
+  text-decoration: none !important;
+  color: #5a6478;
+  font-size: 14px;
+  font-weight: 500;
+
+  &:hover,
+  &.active,
+  &.router-link-active {
+    color: #7e6437;
+  }
+}
+
+.valtum-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .valtum-footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .valtum-footer-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hidden-xs {
+    display: none;
+  }
+  .visible-xs {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) {
+  .visible-xs {
+    display: none;
+  }
+}

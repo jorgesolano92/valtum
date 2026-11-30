@@ -1,0 +1,249 @@
+.va-auth {
+  width: 440px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 14px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  color: #1a2438;
+  font-family: Manrope, system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+.va-auth-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #5a6478;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+.va-auth-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  strong {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  span {
+    font-size: 15px;
+    color: #44506a;
+    line-height: 1.5;
+  }
+}
+
+.va-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.va-auth-form > input,
+.va-auth-pass {
+  background: #fff;
+  border: 1px solid #d9dce3;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #1a2438;
+}
+
+.va-auth-form > input {
+  padding: 14px 16px;
+  outline: none;
+
+  &:focus {
+    border-color: #1a2438;
+  }
+}
+
+.va-auth-pass {
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 16px;
+
+  &:focus-within {
+    border-color: #1a2438;
+  }
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 14px 0;
+    font-size: 15px;
+    font-family: inherit;
+    background: transparent;
+    color: inherit;
+    min-width: 0;
+  }
+
+  button {
+    background: none;
+    border: none;
+    color: #5a6478;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 8px;
+  }
+}
+
+.va-auth-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: #44506a;
+  line-height: 1.4;
+  margin-top: 4px;
+
+  input {
+    margin-top: 2px;
+  }
+
+  a {
+    color: #7e6437;
+    font-weight: 700;
+  }
+}
+
+.va-auth-error {
+  font-size: 14px;
+  font-weight: 700;
+  color: #b3261e;
+}
+
+.va-auth-cta {
+  margin-top: 4px;
+  background: #1a2438;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+}
+
+.va-auth-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #5a6478;
+
+  span:first-child,
+  span:last-child {
+    flex: 1;
+    height: 1px;
+    background: #e4e7ec;
+  }
+}
+
+.va-auth-google {
+  background: #fff;
+  border: 1px solid #d9dce3;
+  border-radius: 8px;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a2438;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+}
+
+.va-auth-g {
+  font-weight: 800;
+  color: #4a6fd8;
+}
+
+.va-auth-switch {
+  font-size: 14px;
+  color: #44506a;
+  text-align: center;
+
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #7e6437;
+    cursor: pointer;
+  }
+}
+
+.va-auth-done {
+  background: #f7f8fa;
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  strong {
+    font-size: 17px;
+  }
+
+  span {
+    font-size: 15px;
+    color: #44506a;
+    line-height: 1.5;
+  }
+}
+
+:host-context(.auth-modal-panel) {
+  display: block;
+}
+
+::ng-deep .auth-modal-panel {
+  .mat-mdc-dialog-container,
+  .mat-dialog-container {
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .mdc-dialog__surface {
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+}
+
+::ng-deep .auth-modal-backdrop {
+  background: rgba(19, 27, 43, 0.6);
+}

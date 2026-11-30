@@ -1,0 +1,49 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.social-icon-fa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brand-accent, #b0946a);
+  color: #fff !important;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+
+  fa-icon {
+    display: flex;
+    line-height: 1;
+    font-size: 1.1rem;
+  }
+
+  &.size-xs {
+    width: 32px;
+    height: 32px;
+
+    fa-icon {
+      font-size: 0.9rem;
+    }
+  }
+
+  &.size-lg,
+  &.size-xlg {
+    width: 48px;
+    height: 48px;
+
+    fa-icon {
+      font-size: 1.35rem;
+    }
+  }
+}

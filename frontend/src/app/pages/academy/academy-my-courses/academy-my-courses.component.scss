@@ -1,0 +1,172 @@
+.academy-logo-container {
+  position: absolute;
+  width: 100%;
+  z-index: 8;
+  pointer-events: none;
+  top: 60px;
+  
+  .academy-logo {
+    position: absolute;
+    top: 0;
+    right: 16px;
+    max-width: 180px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    background-color: rgba(255, 255, 255, 0.95);
+    pointer-events: auto;
+  }
+}
+
+.course-card {
+  transition: box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  ::ng-deep {
+    .mat-mdc-card-header {
+      flex-shrink: 0;
+    }
+    
+    .mat-mdc-card-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    
+    .mat-mdc-card-actions {
+      flex-shrink: 0;
+      margin-top: auto;
+    }
+  }
+}
+
+.course-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.course-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  
+  &.free {
+    background-color: #4caf50;
+  }
+  
+  &.paid {
+    background-color: #2196f3;
+  }
+}
+
+.payment-status {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  
+  &.status-paid {
+    background-color: #4caf50;
+  }
+  
+  &.status-pending {
+    background-color: #ff9800;
+  }
+  
+  &.status-failed {
+    background-color: #f44336;
+  }
+  
+  &.status-refunded {
+    background-color: #9e9e9e;
+  }
+}
+
+.purchase-date {
+  color: #666;
+  font-size: 12px;
+}
+
+.badge-purchased {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background-color: #4caf50;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.course-badge {
+  &.purchased {
+    background-color: #4caf50;
+  }
+}
+
+// Grid de cursos usando CSS Grid para igualar alturas por fila
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  
+  @media (max-width: 959px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @media (max-width: 599px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.course-title {
+  text-align: center;
+  width: 100%;
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+  word-wrap: break-word;
+  hyphens: auto;
+  padding: 8px 0;
+  
+  ::ng-deep {
+    .mat-mdc-card-title {
+      font-size: 0.85rem !important;
+      line-height: 1.4 !important;
+      word-wrap: break-word;
+      hyphens: auto;
+      text-align: center;
+      width: 100%;
+      padding: 8px 0;
+    }
+  }
+}
+
+.course-price {
+  margin: 12px 0;
+  text-align: center;
+}
+

@@ -1,0 +1,38 @@
+<div *ngIf="properties" class="properties-carousel">
+    <div class="swiper-container h-100 carousel-outer" [swiper]="config">
+        <div class="swiper-wrapper h-100">
+            <div *ngFor="let property of properties" class="swiper-slide">
+                <app-property-item [property]="property" [viewType]="'grid'"></app-property-item>
+            </div>
+        </div>
+        <br>
+        <br>
+        <div class="swiper-pagination gray"></div>
+        <button mat-mini-fab color="primary" class="prop-prev swiper-button-prev swipe-arrow"><mat-icon>keyboard_arrow_left</mat-icon></button>
+        <button mat-mini-fab color="primary" class="prop-next swiper-button-next swipe-arrow"><mat-icon>keyboard_arrow_right</mat-icon></button>
+
+    </div>
+    <br>
+    <br>
+    <div class="btn">
+      <p class="btn-title fw-600 mb-3"><a [routerLink]="['/inversiones']" mat-stroked-button color="primary" class="uppercase">Ver todas</a></p>
+    </div>
+</div>
+<!-- <div class="testimonials-carousel">
+  <div class="swiper-container h-100" [swiper]="config">
+      <div class="swiper-wrapper h-100">
+          <div *ngFor="let property of properties" class="swiper-slide">
+              <div class="content text-center"> -->
+                  <!-- <img [attr.data-src]="testimonial.image" class="swiper-lazy">
+                  <div class="quote open text-left primary-color">“</div>
+                  <p class="text">{{testimonial.text}}</p>
+                  <div class="quote close text-right primary-color">”</div>
+                  <h3 class="author">{{testimonial.author}}</h3>
+                  <p>{{testimonial.position}}</p>
+ -->                 <!--  <div class="swiper-lazy-preloader"></div> -->
+  <!--             </div>
+          </div>
+      </div>
+      <div class="swiper-pagination"></div>
+  </div>
+</div> -->

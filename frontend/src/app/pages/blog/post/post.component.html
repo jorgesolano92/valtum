@@ -1,0 +1,41 @@
+<a class="back-link" routerLink="/blog">
+  <mat-icon>arrow_back</mat-icon>
+  Actualidad
+</a>
+
+<div class="post-page" *ngIf="post">
+  <div class="theme-container">
+    <header class="post-hero">
+      <div class="post-breadcrumb">
+        <a routerLink="/blog">Actualidad</a>
+        <span>/</span>
+        <span>Artículo</span>
+      </div>
+      <span class="post-kicker">{{ brand.preloaderLabel | uppercase }}</span>
+      <h1 class="post-title">{{ post.title }}</h1>
+      <p class="post-date">{{ formatDate(post.created_at || post.publish_date) }}</p>
+      <div class="post-author">
+        <span class="post-author-mark">V</span>
+        <div>
+          <strong>Equipo jurídico de {{ brand.name }}</strong>
+          <span>{{ formatDate(post.created_at || post.publish_date) }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="post-content" [innerHTML]="renderHTML(post.content)"></div>
+
+    <div class="post-cta">
+      <strong>¿Está valorando una operación?</strong>
+      <span>Nuestro equipo jurídico revisa el activo con usted. Le llamamos en menos de 24 h.</span>
+      <a routerLink="/contacto" class="post-cta-btn">Hablar con un asesor</a>
+    </div>
+  </div>
+</div>
+
+<div class="post-page" *ngIf="!post && !loading">
+  <div class="theme-container post-empty">
+    <p>No se encontró la entrada.</p>
+    <a class="back-link" routerLink="/blog">Volver a Actualidad</a>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<a [href]="instagramUrl"
+   [attr.target]="instagramUrl !== '#' ? '_blank' : null"
+   [attr.rel]="instagramUrl !== '#' ? 'noopener noreferrer' : null"
+   class="social-icon social-icon-fa"
+   [ngClass]="sizeClass"
+   aria-label="Instagram">
+  <fa-icon [icon]="faInstagram"></fa-icon>
+</a>
+
+<a [href]="linkedinUrl"
+   [attr.target]="linkedinUrl !== '#' ? '_blank' : null"
+   [attr.rel]="linkedinUrl !== '#' ? 'noopener noreferrer' : null"
+   class="social-icon social-icon-fa"
+   [ngClass]="sizeClass"
+   aria-label="LinkedIn">
+  <fa-icon [icon]="faLinkedinIn"></fa-icon>
+</a>
+
+<a [href]="whatsappUrl"
+   [attr.target]="whatsappUrl !== '#' ? '_blank' : null"
+   [attr.rel]="whatsappUrl !== '#' ? 'noopener noreferrer' : null"
+   class="social-icon social-icon-fa"
+   [ngClass]="sizeClass"
+   aria-label="WhatsApp">
+  <fa-icon [icon]="faWhatsapp"></fa-icon>
+</a>

@@ -1,0 +1,144 @@
+<div fxLayout="row wrap">
+  <div fxFlex="100" fxFlex.gt-sm="100">
+    <p class="horizontal-menu-active pt-4 pb-3 pl-3 uppercase">Añadir representación</p>
+  </div>
+</div>
+
+<div class="representation">
+
+    <form [formGroup]="representationForm"
+      (ngSubmit)="onRepresentationFormSubmit(representationForm.value)">
+
+
+      <!-- Ejemplo tabs
+      <mat-tab-group (focusChange)="myTabFocusChange($event)"
+      (selectedIndexChange)="myTabSelectedIndexChange($event)"
+      (selectedTabChange)="myTabSelectedTabChange($event)"
+      (animationDone)="myTabAnimationDone()">
+        <mat-tab label="Individual"> Content 1 </mat-tab>
+        <mat-tab label="Empresa"> Content 2 </mat-tab>
+      </mat-tab-group> -->
+
+      <!-- <mat-radio-group aria-label="Selecciona una opción" color="primary" (change)="representationChange($event)">
+        <mat-radio-button value="0">Individual</mat-radio-button>
+        <mat-radio-button value="1">Empresa</mat-radio-button>
+      </mat-radio-group> -->
+
+
+      <div fxLayout="row wrap" fxLayoutAlign="space-around">
+          <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <mat-select 
+              formControlName="representation_type_id"
+              (selectionChange)="representationChange($event.value)" placeholder="Tipo de representación" >              
+              <mat-option *ngFor="let representation of representations" value="{{ representation.id }}">{{ representation.name }}</mat-option>              
+            </mat-select>
+          </mat-form-field>
+
+
+        <div fxFlex="100" fxFlex.gt-xs="50" class="pr-3">
+
+          <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <mat-label>Alias: </mat-label>
+            <input matInput placeholder="Alias" formControlName="alias" required>
+            <mat-error *ngIf="representationForm.controls.alias.errors?.required">El campo alias es obligatorio</mat-error>
+            <mat-error *ngIf="representationForm.controls.alias.hasError('minlength')">Alias corto, mínimo 4 carácteres</mat-error>
+          </mat-form-field>
+
+          <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <mat-label>Nombre: </mat-label>
+            <input matInput placeholder="Nombre" formControlName="firstname" required>
+            <mat-error *ngIf="representationForm.controls.firstname.errors?.required">El campo nombre es obligatorio</mat-error>
+            <mat-error *ngIf="representationForm.controls.firstname.hasError('minlength')">Nombre corto, mínimo 4 carácteres</mat-error>
+          </mat-form-field>
+
+
+        </div>
+
+        <div fxFlex="100" fxFlex.gt-xs="50" class="pr-3">
+
+          <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <mat-label>CIF/NIF: </mat-label>
+            <input matInput placeholder="CIF/NIF" formControlName="document_number" required autocomplete="off">
+            <mat-error *ngIf="representationForm.controls.document_number.errors?.required">El campo CIF/NIF es obligatorio</mat-error>
+          </mat-form-field>
+
+          <mat-form-field  appearance="outline" class="w-100 mt-2" *ngIf="individualSelected">
+            <!-- <mat-icon matPrefix class="mr-1 text-muted">person</mat-icon> -->
+            <mat-label>Apellidos: </mat-label>
+            <input matInput placeholder="Apellidos" formControlName="lastname">
+          </mat-form-field>
+        </div>
+      </div>
+
+
+      <div fxLayout="row wrap" fxLayoutAlign="space-around">
+        <div fxFlex="100" fxFlex.gt-xs="50" class="pr-3">
+
+
+          <!-- <select class="form-control" formControlName="country_id" [(ngModel)]="selectedCountry" (change)="getProvinceList()">
+            <option *ngFor="let country of countryList" value="{{country.id}}">{{country.name}}</option>
+          </select> -->
+
+
+          <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <mat-label>País</mat-label>
+            <mat-select placeholder="País" formControlName="country_id" (selectionChange)="getProvinceList($event.value)">
+              <mat-option *ngFor="let country of countryList" value="{{country.id}}">{{ country.id }} - {{country.name}}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <!-- <mat-icon matPrefix class="mr-1 text-muted">person</mat-icon> -->
+            <mat-label>Ciudad: </mat-label>
+            <input matInput placeholder="Ciudad" formControlName="city">
+          </mat-form-field>
+
+          <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <!-- <mat-icon matPrefix class="mr-1 text-muted">person</mat-icon> -->
+            <mat-label>Dirección: </mat-label>
+            <input matInput placeholder="Dirección" formControlName="address">
+          </mat-form-field>
+
+          <div fxLayout="col wrap" fxLayoutAlign="center center">
+            <mat-label>Documento identificativo</mat-label>
+           <!--  <input type="file"
+              formControlName="file" accept=".jpg, .jpeg, .png, .pdf" /> -->
+            <input formControlName="file" data-max-size="2048" type="file"
+              (change)="onFileSelected($event)" accept=".png,.jpeg,.jpg,.pdf" />
+          </div>
+
+        </div>
+        <div fxFlex="100" fxFlex.gt-xs="50" class="pr-3">
+
+          <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <mat-label>Provincia</mat-label>
+            <mat-select placeholder="Provincia" formControlName="province_id">
+              <mat-option *ngFor="let province of provinceList" value="{{province.id}}">{{ province.id }} - {{province.name}}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+
+   <!--        <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <mat-icon matPrefix class="mr-1 text-muted">person</mat-icon>
+            <mat-label>Localidad: </mat-label>
+            <input matInput placeholder="Localidad" formControlName="province_id">
+          </mat-form-field> -->
+
+          <mat-form-field  appearance="outline" class="w-100 mt-2">
+            <!-- <mat-icon matPrefix class="mr-1 text-muted">person</mat-icon> -->
+            <mat-label>Código postal: </mat-label>
+            <input matInput placeholder="Código Postal" formControlName="cp">
+          </mat-form-field>
+        </div>
+      </div>
+
+
+
+      <div fxLayout="row wrap" fxLayoutAlign="space-around" class="w-100 pt-4 pb-6">
+        <button (click)="backRepresentations()" mat-raised-button class="btn-back">Volver a representaciones</button>        
+        <button mat-raised-button color="primary" (click)="onRepresentationFormSubmit(representationForm.value)" type="button" class="btn-primary">Registrar representación</button>
+      </div>
+
+    </form>
+
+</div>    

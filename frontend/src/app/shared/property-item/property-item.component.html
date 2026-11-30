@@ -1,0 +1,78 @@
+<div class="vi-card" [ngClass]="[viewType + '-item', 'column-'+column]" [class.full-width-page]="fullWidthPage">
+  <div class="vi-soon" *ngIf="property?.auction_status_id == 7" [routerLink]="['/inversiones', property.link_rewrite]">
+    <span>Próximamente</span>
+  </div>
+
+  <div class="vi-media">
+    <a [routerLink]="['/inversiones', property.link_rewrite]" class="vi-media-link">
+      <img *ngIf="property?.images?.length >= 1"
+           [src]="property.images[0].path"
+           loading="lazy"
+           [alt]="property.title" />
+      <div *ngIf="!(property?.images?.length >= 1)" class="vi-media-empty"></div>
+    </a>
+
+    <span class="vi-badge">{{ displayTypeLabel(property.type) }}</span>
+
+    <button *ngIf="!isFavorite() && property.favorite != 1"
+            type="button"
+            class="vi-fav"
+            (click)="addToFavorites()"
+            matTooltip="Añadir a favoritos"
+            aria-label="Favorito">♡</button>
+    <button *ngIf="isFavorite() || property.favorite == 1"
+            type="button"
+            class="vi-fav is-on"
+            (click)="addToFavorites()"
+            matTooltip="Eliminar de favoritos"
+            aria-label="Favorito">♥</button>
+
+    <span class="vi-discount"
+          *ngIf="property?.auction_type_id != 4 && property?.appraisal_value > 1">
+      {{ (((property?.appraisal_value - property?.start_price) * 100) / property?.appraisal_value) | number:'1.0-0' }}%
+    </span>
+    <span class="vi-discount"
+          *ngIf="property?.auction_type_id == 4">
+      {{ (property?.discount_appraisal_percentage || 0) | number:'1.0-0' }}%
+    </span>
+  </div>
+
+  <div class="vi-body">
+    <div class="vi-price-block">
+      <span class="vi-price-label" *ngIf="property?.auction_type_id == 4">Precio deuda</span>
+      <span class="vi-price-label" *ngIf="property?.auction_type_id != 4">Precio</span>
+      <div class="vi-price-row">
+        <span class="vi-price" *ngIf="property?.auction_type_id == 4">
+          {{ (property.minimum_bid || property.debt_amount) | currency : 'EUR' : 'symbol' : '1.0-0' }}
+        </span>
+        <span class="vi-price" *ngIf="property?.auction_type_id != 4">
+          {{ property.start_price | currency : 'EUR' : 'symbol' : '1.0-0' }}
+        </span>
+        <span class="vi-tasacion" *ngIf="property?.appraisal_value > 1">
+          Tasación <s>{{ property.appraisal_value | currency : 'EUR' : 'symbol' : '1.0-0' }}</s>
+        </span>
+      </div>
+    </div>
+
+    <a class="vi-title" [routerLink]="['/inversiones', property.link_rewrite]">
+      {{ capitalizarTexto(title.length > 1 ? title : property.title) }}
+    </a>
+
+    <div class="vi-loc">
+      <span>◉</span>
+      {{ capitalizarTexto(property?.city) }}{{ property?.province ? ', ' + capitalizarTexto(property?.province) : '' }}
+    </div>
+
+    <div class="vi-foot">
+      <span class="vi-ref">{{ property?.auto }}</span>
+      <span class="vi-status left-time-{{ property.guid }}" *ngIf="property?.auction_type_id != 4"></span>
+      <span class="vi-status" *ngIf="property?.auction_type_id == 4">Cesión disponible</span>
+    </div>
+
+    <a class="vi-cta"
+       [routerLink]="['/inversiones', property.link_rewrite]"
+       mat-dialog-close>
+      {{ property?.auction_type_id == 1 ? 'Ver detalles' : 'Hacer oferta' }}
+    </a>
+  </div>
+</div>

@@ -1,0 +1,141 @@
+﻿<div class="si-page">
+  <section class="si-hero">
+    <div class="si-hero-copy">
+      <span class="si-eyebrow">SERVICIO INTEGRAL</span>
+      <h1>Usted elige el activo. Nosotros nos ocupamos del resto.</h1>
+      <p>
+        Gestionamos activos en situaciones especiales de principio a fin: desde la vía judicial
+        o el acuerdo con el ocupante hasta la entrega de llaves con el inmueble listo para vender
+        o alquilar.
+      </p>
+      <div class="si-hero-actions">
+        <button type="button" class="si-btn si-btn--gold" (click)="scrollTo('packs')">
+          Ver los packs
+        </button>
+        <button type="button" class="si-btn si-btn--ghost" (click)="scrollTo('si-form')">
+          Hablar con un asesor
+        </button>
+      </div>
+    </div>
+    <div class="si-hero-visual">
+      <figure class="si-hero-figure">
+        <img
+          src="assets/images/servicio-integral-hero.jpg"
+          alt="Gestión integral de activos inmobiliarios"
+          width="960"
+          height="720"
+        />
+        <figcaption>
+          Photo by
+          <a href="https://unsplash.com/@tierramallorca" target="_blank" rel="noopener noreferrer">Tierra Mallorca</a>
+          on Unsplash
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="si-pillars">
+    <article class="si-pillar" *ngFor="let item of pillars">
+      <span class="si-pillar-num">{{ item.num }}</span>
+      <strong>{{ item.title }}</strong>
+      <p>{{ item.text }}</p>
+    </article>
+  </section>
+
+  <section class="si-packs" id="packs">
+    <header class="si-packs-head">
+      <div>
+        <span class="si-mono">PACKS DE SERVICIO</span>
+        <h2>Elija hasta dónde quiere que lleguemos</h2>
+      </div>
+      <p>Cada pack incluye todo lo del anterior. Seleccione uno para solicitarlo.</p>
+    </header>
+
+    <div class="si-packs-table-wrap">
+      <div class="si-packs-table">
+        <div class="si-packs-corner">INCLUYE</div>
+        <button
+          type="button"
+          class="si-pack-head"
+          *ngFor="let pack of packs; let i = index"
+          [class.is-active]="selectedPack === i"
+          (click)="selectPack(i)"
+        >
+          <span class="si-mono">{{ pack.num }}</span>
+          <strong>{{ pack.name }}</strong>
+          <span>{{ pack.sub }}</span>
+        </button>
+
+        <ng-container *ngFor="let row of packRows">
+          <div class="si-pack-label">{{ row.label }}</div>
+          <div
+            class="si-pack-cell"
+            *ngFor="let pack of packs; let i = index"
+            [class.is-active]="selectedPack === i"
+            [class.is-on]="included(row.from, i)"
+          >
+            {{ included(row.from, i) ? '✓' : '—' }}
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <footer class="si-packs-foot">
+      <span>
+        * Vaciado y cerrajería se realizan cuando la posesión se obtiene por acuerdo con el ocupante.
+      </span>
+      <button type="button" class="si-btn si-btn--navy" (click)="scrollTo('si-form')">
+        Solicitar pack {{ packName }} →
+      </button>
+    </footer>
+  </section>
+
+  <section class="si-trust">
+    <article *ngFor="let item of trust">
+      <strong>{{ item.title }}</strong>
+      <p>{{ item.text }}</p>
+    </article>
+  </section>
+
+  <section class="si-callout" id="si-form">
+    <div class="si-callout-copy">
+      <strong>Cuéntenos qué activo tiene en mente</strong>
+      <span>
+        Le llamamos en menos de 24 h para valorar el caso. Pack seleccionado:
+        <b>{{ packName }}</b>.
+      </span>
+    </div>
+
+    <div class="si-callout-form" *ngIf="!sent; else sentTpl">
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="si-callout-fields">
+          <input
+            type="text"
+            formControlName="firstname"
+            placeholder="Nombre"
+            autocomplete="given-name"
+            aria-label="Nombre"
+          />
+          <input
+            type="tel"
+            formControlName="phone"
+            placeholder="Teléfono"
+            autocomplete="tel"
+            aria-label="Teléfono"
+          />
+          <button type="submit" [disabled]="sending">
+            {{ sending ? 'Enviando…' : 'Solicitar llamada' }}
+          </button>
+        </div>
+        <p class="si-callout-error" *ngIf="error">⚠ {{ error }}</p>
+      </form>
+    </div>
+
+    <ng-template #sentTpl>
+      <div class="si-callout-ok">
+        <strong>✓ Solicitud recibida</strong>
+        <span>Un asesor le llamará en menos de 24 h para hablar del pack {{ packName }}.</span>
+      </div>
+    </ng-template>
+  </section>
+</div>

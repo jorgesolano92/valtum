@@ -1,0 +1,124 @@
+<div class="section mt-3" *ngIf="posts?.length">
+    <div class="px-3">
+        <div class="theme-container">
+
+            <h1 class="text-center mb-4 fw-400 fc-primary fs-2x">Últimas entradas del <b>Blog</b></h1>
+
+            <div  class="services-wrapper pt-5">
+
+                <div class="swiper-container h-100 carousel-outer" [swiper]="config">
+                    <div class="swiper-wrapper h-100">
+                        
+                        <div  class="swiper-slide" *ngFor="let post of posts">
+                            <mat-card fxLayout="column" fxLayoutAlign="start stretch" class="h-100 w-100 text-justify fc-primary">
+
+                                <div class="p-3">
+
+                                <h5 class="card-article">Blog</h5>
+                                    
+                                <a style="display: block;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;width: 100%;max-width: 380px;" class="pt-2 uppercase fw-600 fc-primary mb-2" [routerLink]="['/blog/post', post.guid]">{{post.title}}
+                                </a>
+                                
+                                <div style="font-size: 14px; color: #5c6368;">{{post.excerpt}}</div>
+
+                                <h5 class="mt-2">{{post.new_date}}</h5>
+                                </div>
+                            </mat-card>
+                        </div>
+                        <!-- <div  class="swiper-slide">
+                            <mat-card fxLayout="column" fxLayoutAlign="start center" class="h-100 w-100 text-center p-3 fc-primary bg-card-subasta">
+                                <h2 class="card-title fw-600 mt-5" [routerLink]="['/subastas-concursales']">Subasta</h2>
+                                <p class="mr-5 ml-5 mt-7">Participa en una subasta de pisos embargados por los bancos a un solo clic </p>
+                                <p>¡Elige tu precio!</p>
+                                <a class="pt-5 uppercase fw-600 fc-primary mb-5" href="/subastas-concursales">Descubrir oportunidades
+                                  <mat-icon class="mat-icon-xlg fc-primary">arrow_right_alt</mat-icon>
+                                </a>
+                                <br>
+                                <br>
+                            </mat-card>
+                        </div>
+                        <div  class="swiper-slide">
+                            <mat-card fxLayout="column" fxLayoutAlign="start center" class="h-100 w-100 text-center p-3 fc-primary bg-card-venta">
+                                <h2 class="card-title fw-600 mt-5" [routerLink]="['/reos-okupados']">Venta directa</h2>
+                                <p class="mr-5 ml-5 mt-7">Invierte en inmuebles de bancos a trav&eacute;s de venta directa.</p>
+                                <p>¡Descuento medio 50%!</p>
+                                <a class="pt-5 uppercase fw-600 fc-primary mb-5" href="/reos-okupados">Descubrir oportunidades
+                                  <mat-icon class="mat-icon-xlg fc-primary">arrow_right_alt</mat-icon>
+                                </a>
+                                <br>
+                                <br>
+                            </mat-card>
+                        </div>
+                        <div  class="swiper-slide">
+                            <mat-card fxLayout="column" fxLayoutAlign="start center" class="h-100 w-100 text-center p-3 fc-primary bg-card-cesion">
+                                <h2 class="card-title fw-600 mt-5" [routerLink]="['/cesion-de-remate']">Cesión de remate</h2>
+                                <p class="mr-5 ml-5 mt-7">Invierte en activos en cesi&oacute;n de remate</p>
+                                <p>¡Descuento medio 50%!</p>
+                                <br>
+                                <a class="pt-5 uppercase fw-600 fc-primary mb-5" href="/cesion-de-remate">Descubrir oportunidades
+                                  <mat-icon class="mat-icon-xlg fc-primary">arrow_right_alt</mat-icon>
+                                </a>
+                                <br>
+                                <br>
+                            </mat-card>
+                        </div> -->
+
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- OCULTO: reseñas / ratings (home simplificada: solo blog)
+<div class="section mt-0" style="padding-top: 0">
+  <div class="px-3">
+      <div class="theme-container" style="max-width: 1366px; padding-left: 32px;">
+        <div fxFlex="100" fxFlex.xs="100" class="properties-wrapper" style="">
+            <div fxLayout="row wrap" class="properties-content mt-0" style="position: relative;">
+              <div fxFlex="100" fxFlex.xs="100" fxLayoutAlign="start start" class="" style="padding-right: 8px;">
+                <div class="swiper-container h-100 carousel-outer" [swiper]="config">
+                    <div class="swiper-wrapper h-100">
+                        <div  class="swiper-slide" *ngFor="let rate of ratings">
+                            <mat-card fxLayout="column" fxLayoutAlign="start center" class="h-100 w-100 text-center p-4 fc-primary {{rate.bg}}">
+                                <div>
+                                    <div style="text-align: center;" class="pb-2">
+                                        <mat-icon class="mat-icon-lg" style="color: #cc9933">{{rate.rating >= 1 ? 'star' : 'star_outline'}}</mat-icon>
+                                        <mat-icon class="mat-icon-lg" style="color: #cc9933">{{rate.rating >= 2 ? 'star' : 'star_outline'}}</mat-icon>
+                                        <mat-icon class="mat-icon-lg" style="color: #cc9933">{{rate.rating >= 3 ? 'star' : 'star_outline'}}</mat-icon>
+                                        <mat-icon class="mat-icon-lg" style="color: #cc9933">{{rate.rating >= 4 ? 'star' : 'star_outline'}}</mat-icon>
+                                        <mat-icon class="mat-icon-lg" style="color: #cc9933">{{rate.rating >= 5 ? 'star' : 'star_outline'}}</mat-icon>
+                                    </div>
+                                    <p class="mr-5 ml-5 mt-2">{{rate.text}}</p>
+                                    <b><a target="_blank" style="color: var(--brand-primary, #1d2532)" [href]="rate.author_url">{{rate.author_name}}</a></b>
+                                    <p><small style="color: #333">{{rate.relative_time_description}}</small></p>
+                                    <img [src]="rate.image_url" style="width: 60px; height:60px;">
+                                </div>
+                            </mat-card>
+                        </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+      </div>
+      </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top: 0">
+  <div class="px-3">
+      <div class="theme-container" style="max-width: 1366px; padding-left: 32px;">
+      <div fxFlex="100" fxFlex.xs="100" class="properties-wrapper" style="">
+            <div fxLayout="row wrap" class="properties-content mt-0" style="position: relative;">
+              <div fxFlex="100" fxFlex.xs="100" fxLayoutAlign="start start">
+                <div style="margin: auto;" class="elfsight-app-156d88f8-0365-482d-8510-8622d46233a6" data-elfsight-app-lazy></div>
+              </div>
+            </div>
+      </div>
+    </div>
+  </div>
+</div>
+-->

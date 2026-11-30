@@ -1,0 +1,314 @@
+<app-header-image 
+
+  [backgroundImage]="brand.headerImage"
+
+  [bgImageAnimate]="false"
+
+  [contentOffsetToTop]="true"
+
+  [title]="activeTab === 'courses' ? 'Mis Cursos' : 'Oportunidades'"
+
+  [desc]="activeTab === 'courses' ? 'Cursos a los que tienes acceso' : 'Oportunidades exclusivas para estudiantes'"
+
+  [isHomePage]="false"
+
+  [fullscreen]="false">
+
+</app-header-image>
+
+
+
+<!-- Logo de la Academia -->
+
+<div class="academy-logo-container">
+
+  <img [src]="'assets/' + brand.academyLogoFile" alt="{{ brand.academyLabel }}" class="academy-logo">
+
+</div>
+
+
+
+<div class="theme-container py-6">
+
+  
+
+  <!-- Barra de acciones con pestañas -->
+
+  <div fxLayout="row" fxLayoutAlign="space-between center" class="mb-4">
+
+    <div fxLayout="row" fxLayoutGap="8px">
+
+      <button 
+
+        mat-raised-button 
+
+        [color]="activeTab === 'courses' ? 'primary' : ''"
+
+       (click)="switchTab('courses')">
+
+        <mat-icon>school</mat-icon>
+
+        Mis Cursos
+
+      </button>
+
+      <button 
+
+        mat-raised-button 
+
+        [color]="activeTab === 'opportunities' ? 'primary' : ''"
+
+       (click)="switchTab('opportunities')">
+
+        <mat-icon>business</mat-icon>
+
+        Oportunidades
+
+      </button>
+
+    </div>
+
+    <div>
+
+      <button mat-button (click)="router.navigate(['/academy'])">
+
+        <mat-icon>arrow_back</mat-icon>
+
+        Volver a todos los cursos
+
+      </button>
+
+    </div>
+
+  </div>
+
+  
+
+  <!-- Contenido de Mis Cursos -->
+
+  <div *ngIf="activeTab === 'courses'">
+
+    <!-- Loading -->
+
+    <div *ngIf="loading" fxLayout="row" fxLayoutAlign="center center" class="py-12">
+
+      <app-loader [size]="64"></app-loader>
+
+    </div>
+
+
+
+    <!-- Lista de cursos -->
+
+    <div *ngIf="!loading">
+
+    
+
+    <!-- No hay cursos -->
+
+    <div *ngIf="courses.length === 0" class="text-center py-12">
+
+      <mat-icon style="font-size: 64px; width: 64px; height: 64px; color: #ccc;">school</mat-icon>
+
+      <h2>No tienes cursos todavía</h2>
+
+      <p>Explora nuestros cursos disponibles y comienza tu formación</p>
+
+      <button mat-raised-button color="primary" (click)="router.navigate(['/academy'])">
+
+        Ver Cursos Disponibles
+
+      </button>
+
+    </div>
+
+
+
+    <!-- Grid de cursos -->
+
+    <div *ngIf="courses.length > 0" class="courses-grid">
+
+      <mat-card 
+
+        *ngFor="let course of courses" 
+
+        class="course-card">
+
+        <div *ngIf="course.thumbnail_url" class="course-thumbnail">
+
+          <img [src]="course.thumbnail_url" [alt]="course.title">
+
+          <div *ngIf="course.is_free" class="course-badge free">Gratis</div>
+
+          <div *ngIf="!course.is_free && (!course.pivot?.payment_status || course.pivot?.payment_status !== 'paid')" class="course-badge paid">{{ course.price || 0.0 }} €</div>
+
+          <div *ngIf="!course.is_free && course.pivot?.payment_status === 'paid'" class="course-badge purchased">Comprado</div>
+
+        </div>
+
+        <mat-card-header>
+
+          <mat-card-title class="course-title">{{ course.title }}</mat-card-title>
+
+        </mat-card-header>
+
+        <mat-card-content style="text-align: center;">
+
+          <!-- Precio -->
+
+          <div class="course-price">
+
+            <span *ngIf="course.is_free" style="font-size: 18px; font-weight: bold; color: #4caf50;">Gratis</span>
+
+            <span *ngIf="!course.is_free" style="font-size: 18px; font-weight: bold; color: #333;">
+
+              {{ course.price || 0.0 }}€
+
+            </span>
+
+          </div>
+
+          
+
+          <!-- Valoración -->
+
+          <div *ngIf="course.average_rating > 0 || course.ratings_count > 0" class="mt-2 mb-2" style="text-align: center;">
+
+            <mat-icon style="color: #ffd700; font-size: 18px; width: 18px; height: 18px; vertical-align: middle;">star</mat-icon>
+
+            <span style="font-weight: 500; color: #333;">
+
+              {{ course.average_rating | number:'1.1-1' }} 
+
+              <span *ngIf="course.ratings_count > 0" style="color: #999; font-weight: normal;">
+
+                ({{ course.ratings_count }})
+
+              </span>
+
+            </span>
+
+          </div>
+
+          
+
+          <div *ngIf="course.tags && course.tags.length > 0" class="mt-2" style="text-align: center;">
+
+            <mat-chip-listbox>
+
+              <mat-chip *ngFor="let tag of course.tags.slice(0, 3)">
+
+                {{ tag.tag_name }}
+
+              </mat-chip>
+
+            </mat-chip-listbox>
+
+          </div>
+
+          
+
+          <div *ngIf="course.pivot?.purchased_at" class="mt-2 purchase-date" style="text-align: center;">
+
+            <small>Comprado: {{ course.pivot.purchased_at | date:'dd/MM/yyyy' }}</small>
+
+          </div>
+
+        </mat-card-content>
+
+        <mat-card-actions style="justify-content: center; padding: 16px;">
+
+          <button mat-raised-button color="primary" (click)="goToCourse(course.id)" style="width: 100%;">
+
+            Ver
+
+          </button>
+
+        </mat-card-actions>
+
+      </mat-card>
+
+    </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Contenido de Oportunidades -->
+
+  <div *ngIf="activeTab === 'opportunities'">
+
+    <!-- Loading -->
+
+    <div *ngIf="loadingOpportunities" fxLayout="row" fxLayoutAlign="center center" class="py-12">
+
+      <app-loader [size]="64"></app-loader>
+
+    </div>
+
+
+
+    <!-- Lista de oportunidades -->
+
+    <div *ngIf="!loadingOpportunities">
+
+      
+
+      <!-- No hay oportunidades -->
+
+      <div *ngIf="opportunities.length === 0" class="text-center py-12">
+
+        <mat-icon style="font-size: 64px; width: 64px; height: 64px; color: #ccc;">business</mat-icon>
+
+        <h2>No hay oportunidades disponibles</h2>
+
+        <p>Las oportunidades exclusivas aparecerán aquí cuando estén disponibles</p>
+
+      </div>
+
+
+
+      <!-- Grid de oportunidades -->
+
+      <div *ngIf="opportunities.length > 0" fxLayout="row wrap" fxLayoutGap="16px">
+
+        <div 
+
+          *ngFor="let opportunity of opportunities" 
+
+          [fxFlex]="'25%'"
+
+          fxFlex.xs="100"
+
+          class="item">
+
+          <app-property-item 
+
+            [property]="opportunity" 
+
+            [viewType]="'grid'" 
+
+            [viewColChanged]="25" 
+
+            [fullWidthPage]="false">
+
+          </app-property-item>
+
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+  </div>
+
+
+
+</div>
+
+
+

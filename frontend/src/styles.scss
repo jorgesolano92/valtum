@@ -1,0 +1,397 @@
+@import "app/theme/styles/spinner"; 
+@import '../node_modules/swiper/swiper-bundle.min.css';
+@import "app/theme/styles/base";
+@import "app/theme/styles/spaces";
+@import "app/theme/styles/theme";
+@import "app/theme/styles/rtl";
+
+:root {
+  /* Valtum design system */
+  --brand-primary: #1A2438;
+  --brand-accent: #A8895A;
+  --valtum-navy: #1A2438;
+  --valtum-navy-soft: #2A3550;
+  --valtum-gold: #A8895A;
+  --valtum-gold-light: #C9AB7A;
+  --valtum-gold-dark: #7E6437;
+  --valtum-bg-warm: #E7E4DE;
+  --valtum-bg-page: #F7F8FA;
+  --valtum-border: #E4E7EC;
+  --valtum-text: #1A2438;
+  --valtum-text-muted: #44506A;
+  --valtum-text-soft: #5A6478;
+  --valtum-text-faint: #B7BECB;
+  --valtum-radius: 10px;
+  --valtum-radius-lg: 12px;
+  --valtum-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--valtum-bg-warm, #e7e4de);
+}
+
+body {
+  font-family: 'Manrope', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--valtum-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Marco centrado del sitio (como el prototipo): no a pantalla completa */
+.app {
+  background: var(--valtum-bg-warm, #e7e4de);
+  min-height: 100%;
+}
+
+.app > .mat-drawer-container,
+.app > .mat-sidenav-container,
+.app mat-sidenav-container.mat-drawer-container {
+  max-width: 1280px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  background: var(--valtum-bg-page, #f7f8fa) !important;
+  min-height: 100vh;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.08);
+  overflow: visible !important;
+}
+
+.app .page-wrapper.mat-drawer-content,
+.app .page-wrapper.mat-sidenav-content,
+.app .page-wrapper {
+  background: var(--valtum-bg-page, #f7f8fa);
+  min-height: 100vh;
+  max-width: none !important; /* el marco vive en el container */
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-shadow: none;
+  /* overflow auto/hidden en drawer-content rompe sticky del header/filtro */
+  overflow: visible !important;
+  height: auto !important;
+}
+
+/* Toolbar sticky dentro del marco */
+.app.main-toolbar-fixed #main-toolbar,
+.app #main-toolbar {
+  position: sticky !important;
+  top: 0 !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: none;
+  height: auto !important;
+  min-height: 72px !important;
+  overflow: visible !important;
+  z-index: 40;
+}
+
+.app.main-toolbar-fixed .page-wrapper {
+  padding-top: 0 !important;
+}
+
+.app .page-wrapper > header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40;
+  background: #fff;
+  width: 100%;
+}
+
+/* CTAs Material / marca blanca — primary CTAs usan el acento de marca (oro Valtum / teal Oportunalia) */
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-mini-fab.mat-primary,
+.mat-mdc-fab.mat-primary,
+.mat-raised-button.mat-primary,
+.mat-flat-button.mat-primary {
+  --mdc-protected-button-container-color: var(--brand-accent);
+  --mdc-protected-button-label-text-color: #1d2532;
+  --mdc-filled-button-container-color: var(--brand-accent);
+  --mdc-filled-button-label-text-color: #1d2532;
+  background-color: var(--brand-accent) !important;
+  color: #1d2532 !important;
+}
+
+.mat-mdc-raised-button.mat-primary .mdc-button__label,
+.mat-mdc-unelevated-button.mat-primary .mdc-button__label,
+.mat-raised-button.mat-primary,
+.mat-flat-button.mat-primary {
+  color: #1d2532 !important;
+}
+
+.mat-mdc-button.mat-primary,
+.mat-mdc-outlined-button.mat-primary {
+  color: var(--brand-accent) !important;
+}
+
+.mat-mdc-raised-button.mat-accent,
+.mat-mdc-unelevated-button.mat-accent {
+  background-color: var(--brand-accent) !important;
+  color: #1d2532 !important;
+}
+
+/* Overrides Material theme blue (skin .blue) → variables de marca */
+.bg-primary,
+.primary-background {
+  background: var(--brand-primary) !important;
+  color: #fff !important;
+}
+
+.primary-color,
+.text-primary {
+  color: var(--brand-accent) !important;
+}
+
+.mat-mdc-checkbox.mat-primary .mdc-checkbox__background--checked,
+.mat-mdc-slide-toggle.mat-primary.mat-checked .mdc-switch__track::after,
+.mat-mdc-progress-bar .mdc-linear-progress__bar-inner,
+.mat-mdc-progress-spinner circle,
+.mat-mdc-spinner circle {
+  stroke: var(--brand-accent) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-form-field-focus-indicator,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--brand-accent) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-floating-label,
+.mat-mdc-form-field.mat-focused .mdc-floating-label {
+  color: var(--brand-accent) !important;
+}
+
+.mat-mdc-standard-chip.mat-mdc-chip-selected.mat-primary,
+.mat-mdc-chip.mat-mdc-chip-selected {
+  background-color: var(--brand-accent) !important;
+  color: #1d2532 !important;
+}
+
+.mat-mdc-tab:not(.mat-mdc-tab-disabled).mdc-tab--active .mdc-tab__text-label,
+.mat-mdc-tab:not(.mat-mdc-tab-disabled) .mdc-tab-indicator__content--underline {
+  color: var(--brand-accent) !important;
+  border-color: var(--brand-accent) !important;
+}
+
+.horizontal-active-link {
+  color: var(--brand-accent) !important;
+}
+
+.horizontal-menu .mat-mdc-button {
+  color: var(--brand-primary, #1d2532) !important;
+
+  &.horizontal-active-link {
+    color: var(--brand-accent) !important;
+    background: transparent !important;
+  }
+}
+
+.active-link {
+  background-color: var(--brand-accent) !important;
+  color: #1d2532 !important;
+}
+
+main.content-offset-to-top .main-content-header {
+  border-top-color: var(--brand-accent) !important;
+}
+
+.property-item .title a:hover,
+.compare-item .title a:hover {
+  color: var(--brand-accent) !important;
+}
+
+.small-carousel .swiper-slide.active-thumb img {
+  border-color: var(--brand-accent) !important;
+}
+
+.btn-share {
+  border-color: var(--brand-accent) !important;
+  color: var(--brand-primary) !important;
+}
+
+/* Cuenta / headers activos: antes azul claro Material → tinte del acento de marca */
+.horizontal-menu-active {
+  background: color-mix(in srgb, var(--brand-accent, #b0946a) 28%, #ffffff) !important;
+  color: var(--brand-primary, #1d2532) !important;
+}
+
+/* Botones sueltos (cambio password, etc.) que aún usaban teal Oportunalia */
+.btn-change-password {
+  border-color: var(--brand-accent, #b0946a) !important;
+  background-color: var(--brand-accent, #b0946a) !important;
+  color: var(--brand-primary, #1d2532) !important;
+}
+
+.mat-mdc-text-field-wrapper {
+    border-radius: 8px !important;
+}
+
+.swiper-container-horizontal > .swiper-pagination-bullets, .swiper-pagination-custom, .swiper-pagination-fraction {
+  bottom: 0 !important;
+}
+
+.catastro-link .mdc-button__label {
+            width: 18px;
+            height: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+.header-image-wrapper .header-image-content.offset-bottom {
+  padding-bottom: 80px !important;
+  min-height: 480px !important;
+  padding-top: 80px !important;
+}
+
+.ellipsis {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 90%;
+  display: block;
+  overflow: hidden;
+  margin: auto;
+}
+.property-discount {
+  span {
+    background-color: #ed431d !important;
+  }
+}
+
+.mat-mdc-dialog-surface {
+  background-color: transparent !important;
+  box-shadow: unset !important;
+}
+
+google-map {
+  max-height: 100vh;
+  height: calc(100vh - 200px);
+  display: block;
+}
+
+.map-container {
+  height: 100% !important;
+}
+
+.sticky-map {
+  position: fixed;
+  top: 175px;
+  right: 0;
+  width: 100%;
+  z-index: 9999;
+  google-map {
+    max-height: 100vh;
+    height: calc(100vh - 200px);
+    display: block;
+  }
+  .map-container {
+    width: 98.5% !important;
+    right: -1.5%;
+    height: calc(100vh - 200px) !important;
+  }
+}
+
+.fixed-footer {
+  position: relative;
+  google-map {
+    position: absolute;
+    max-height: 775px;
+    width: 100%;
+    display: block;
+    bottom: 15px;
+  }
+}
+
+.h100 {
+  max-height: 760px;
+  height: 100% !important;
+}
+
+.fab-container {
+  position: absolute;
+  margin: auto;
+  left: 0;
+  right: 0;
+  z-index: 10001;
+  top: 0px;
+  text-align: center;
+}
+
+
+.sticky-filter
+{
+  position: sticky;
+  top: 72px;
+  z-index: 25;
+}
+.up-filter
+{
+  position: relative;
+}
+
+.downFilters {
+  position: absolute;
+  padding: 12px;
+  padding-bottom: 0;
+  padding-top: 48px;
+  box-shadow: 0 6px 10px silver;
+  width: 100%;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+.icons-xs {
+  flex-wrap: wrap !important;
+  place-content: center !important;
+}
+share-button {
+  // width: 100% !important;
+  button {
+    // width: 100% !important;
+    color: var(--brand-primary, #1d2532) !important;
+    border: 1px solid var(--brand-primary, #1d2532) !important;
+    --button-color: #fff !important
+  }
+}
+
+.share-list {
+    position: absolute;
+    top: 40px;
+    right: 6px;
+    border-radius: 4px;
+    background-color: #fff;
+    width: 450px;
+    padding: 12px;
+    box-shadow: 0px 0px 5px gray;
+    z-index: 9999;
+}
+share-buttons {
+    padding: 0 !important;
+    margin: auto -4px;
+}
+.sb-circles-dark.sb-group.ng-star-inserted {
+    display: block !important;
+}
+
+.btn-share {
+  padding: 6px;
+  position: relative;
+  top: -7px;
+  margin-left: 8px;
+  border-radius: 5px;
+  border: 2px solid var(--brand-accent, #b0946a);
+  width: calc(100% - 8px);
+  background: #fff;
+  color:#000;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 600px) {
+  .share-list {
+    left: -310px !important;
+    width: auto !important;
+  }
+}

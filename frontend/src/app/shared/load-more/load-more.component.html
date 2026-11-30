@@ -1,0 +1,11 @@
+<div id="load-more">
+  <div *ngIf="!settings.loadMore.complete">
+      <button *ngIf="!settings.loadMore.start" mat-raised-button color="primary" (click)="startLoad()" class="uppercase">Mostrar mas</button>
+      <app-loader *ngIf="settings.loadMore.start" [size]="48"></app-loader>
+  </div>
+  <mat-chip-listbox *ngIf="settings.loadMore.complete">
+      <mat-chip-option highlighted selectable="false" disableRipple="true" color="warn" class="uppercase ws-nowrap">
+          {{settings.loadMore.result}} results
+      </mat-chip-option>
+  </mat-chip-listbox>
+</div>

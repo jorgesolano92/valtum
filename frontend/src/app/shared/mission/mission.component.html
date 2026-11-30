@@ -1,0 +1,17 @@
+﻿<div class="section default">
+    <div class="px-3">
+        <div class="theme-container">
+                <div fxFlex="100" fxFlex.gt-md="60" class="p-3">
+                  <h3 class="subtitle mb-4 fc-primary"><span class="fc-secondary fw-700">|</span> ¿QUI&Eacute;NES SOMOS? <span class="fc-secondary fw-700">|</span></h3>
+                  <h1 class="mb-4 fw-700 fc-primary fs-2x lh-100">{{ brand.aboutTitle }}</h1>
+                    <div fxLayout="row wrap">
+                        <div fxFlex="100" fxFlex.gt-xs="100" class="p-2 fc-primary fs-1x mb-6">
+                            <p class="mb-4" *ngFor="let p of brand.aboutParagraphs">{{ p }}</p>
+                        </div>
+                   </div>
+                </div>
+                <div fxFlex="100" fxFlex.gt-md="40" fxShow="false" fxShow.gt-md>
+                </div>
+        </div>
+    </div>
+</div>

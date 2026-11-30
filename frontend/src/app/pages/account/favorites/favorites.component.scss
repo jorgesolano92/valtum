@@ -1,0 +1,33 @@
+.horizontal-menu-active {
+  background: color-mix(in srgb, var(--brand-accent, #b0946a) 28%, #ffffff);
+  color: var(--brand-primary, #1d2532);
+}
+
+
+.mat-column-id {
+  width: 5%;
+}
+
+.mat-column-name {
+  /*padding-left: 16px;
+  font-size: 40px;
+  font-weight: bold;*/
+  width: 32px;
+}
+
+.mat-column-province {
+  width: 15%;
+}
+
+.mat-column-type {
+  width: 10%;
+}
+.mat-column-status {
+  width: 10%;
+}
+
+.mat-column-actions {
+  width: 15%;
+}
+
+

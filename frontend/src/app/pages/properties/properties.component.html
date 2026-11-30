@@ -1,0 +1,163 @@
+<app-header-image [backgroundImage]="bgImage"
+                  [bgImageAnimate]="false"
+                  [contentOffsetToTop]="true"
+                  [desc]="''"
+                  >
+</app-header-image>
+
+<div class="section properties-page">
+  <div class="theme-container">
+
+    <div class="vp-filter" [class.is-open]="openFilter">
+      <div class="vp-filter-bar">
+        <button type="button"
+                class="vp-filter-toggle"
+                (click)="openFilter = !openFilter; $event.stopPropagation()"
+                [attr.aria-expanded]="openFilter"
+                aria-label="Mostrar u ocultar filtros">
+          <mat-icon>{{ openFilter ? 'expand_less' : 'filter_alt' }}</mat-icon>
+        </button>
+        <button type="button" class="vp-filter-title" (click)="openFilter = !openFilter">
+          Filtra tu búsqueda
+        </button>
+      </div>
+
+      <div class="vp-filter-body" *ngIf="openFilter">
+        <app-properties-search
+            [variant]="settings.searchPanelVariant"
+            [vertical]="true"
+            [searchOnBtnClick]="settings.searchOnBtnClick"
+            [removedSearchField]="removedSearchField"
+            (onSearchChange)="searchChanged($event)"
+            (onSearchClick)="searchClicked()">
+        </app-properties-search>
+      </div>
+    </div>
+
+    <div *ngIf="filter == '/subastas-concursales'" class="vp-intro">
+        <h1 class="section-title">Subastas concursales</h1>
+        <p class="fc-primary fs-0-8x text-center">La <b>subasta concursal</b> es el procedimiento de venta de bienes y activos pertenecientes a una empresa o persona en concurso de acreedores, realizado bajo las condiciones establecidas en el procedimiento concursal. Permite acceder a oportunidades de inversión y adquisición de activos mediante un proceso competitivo, transparente y sujeto a reglas previamente definidas.</p>
+    </div>
+
+    <div *ngIf="filter == '/reos-okupados'" class="vp-intro">
+        <h1 class="section-title">Reos Okupados</h1>
+        <p class="fc-primary fs-0-8x text-center">Accede a oportunidades de inversión en activos inmobiliarios adjudicados con situación posesoria pendiente de regularización.</p>
+        <p class="fc-primary fs-0-8x text-center">Activos orientados a inversores que buscan precios de adquisición competitivos y potencial de revalorización, con información sobre su situación y acompañamiento especializado durante el proceso.</p>
+    </div>
+
+    <div *ngIf="filter == '/cesion-de-remate'" class="vp-intro">
+        <h1 class="section-title">Cesión de remate</h1>
+        <p class="fc-primary fs-0-8x text-center">Accede a oportunidades exclusivas de adquisición de activos procedentes de procesos de subasta, mediante la cesión del derecho de adjudicación.</p>
+        <p class="fc-primary fs-0-8x text-center">Una vía de inversión que permite adquirir inmuebles y otros activos en condiciones competitivas, con un proceso definido, ágil y acompañado por nuestro equipo especializado.</p>
+    </div>
+
+    <div *ngIf="filter == '/npls'" class="vp-intro">
+      <h1 class="section-title">NPL's</h1>
+      <p class="fc-primary fs-0-8x text-center">Accede a oportunidades de inversión en carteras y posiciones de deuda procedentes de entidades financieras, fondos y otros titulares de crédito.</p>
+      <p class="fc-primary fs-0-8x text-center">Una alternativa de inversión especializada que permite adquirir derechos de crédito con potencial de recuperación y rentabilidad, con información estructurada y acompañamiento durante todo el proceso de adquisición.</p>
+  </div>
+
+
+    <mat-sidenav-container class="all-properties mt-1">
+
+      <!-- Propiedades -->
+      <mat-sidenav-content ngClass.gt-sm="distance">
+          <div fxLayout="row" class="main-container">
+            <!-- Toolbar -->
+            <div fxFlex="100" class="px-2 pb-2 pt-0">
+              <app-properties-toolbar [showSidenavToggle]="!sidenavOpen"
+                                      (onSidenavToggle)="sidenav.toggle()"
+                                      (onChangeCount)="changeCount($event)"
+                                      (onChangeSorting)="changeSorting($event)"
+                                      (onChangeViewType)="changeViewType($event)">
+              </app-properties-toolbar>
+            </div>
+          </div>
+          <div fxLayout="row" class="main-container">
+            <div fxFlex="100" class="properties-wrapper">
+              <div fxLayout="row wrap" class="properties-content mt-0" style="position: relative; align-content: flex-start;">
+
+                <!-- Chip # propiedades -->
+                <div fxFlex="100" fxLayoutAlign="start start" class="px-2 pt-0 pb-1">
+                  <mat-chip-listbox [ngClass]="(settings.rtl) ? 'ml-2' : 'mr-2'">
+                    <mat-chip-option highlighted selectable="false" disableRipple="true" style="background-color: var(--brand-accent, #b0946a); color:#1d2532;" class="uppercase ws-nowrap">
+                      {{ pagination?.total }} Inversiones
+                    </mat-chip-option>
+                  </mat-chip-listbox>
+                  <app-properties-search-results-filters
+                      [searchFields]="searchFields"
+                      (onRemoveSearchField)="removeSearchField($event)">
+                  </app-properties-search-results-filters>
+                </div>
+
+                <!-- Properties List -->
+                <div *ngFor="let property of properties" [fxFlex]="(viewType=='grid') ? viewCol : 100" class="item pt-0">
+                  <app-property-item (mouseover)="changeCenter(property)" [property]="property" [viewType]="viewType" [viewColChanged]="viewCol" [fullWidthPage]="true"></app-property-item>
+                </div>
+
+                <!-- No properties message -->
+                <div *ngIf="properties?.length == 0" fxFlex="100" fxLayoutAlign="center center" [style.min-height.px]="200" style="    top: 150px !important;
+    position: absolute;
+    margin: auto;
+    left: 0;
+    right: 0;">
+                  <app-loader *ngIf="!message" [size]="56" label="Buscando activos"></app-loader>
+                  <mat-chip-listbox *ngIf="message">
+                    <mat-chip-option highlighted selectable="false" disableRipple="true" style="background-color: var(--brand-accent, #b0946a); color:#1d2532;" class="uppercase ws-nowrap">
+                      {{message}}
+                    </mat-chip-option>
+                  </mat-chip-listbox>
+                </div>
+
+                <!-- Paginator -->
+                <div *ngIf="properties?.length > 0" fxFlex="100" fxLayoutAlign="center center" class="p-2">
+                  <mat-paginator [length]="pagination?.total"
+                                 [pageSize]="pagination?.perPage"
+                                 [pageIndex]="pageIndex"
+                                 (page)="onPageChange($event)"
+                                 class="w-100 mat-elevation-z1">
+                  </mat-paginator>
+                </div>
+              </div>
+            </div>
+
+            <!--
+            ===== MAPA (layout split 50/50) — comentado a propósito =====
+            Para reactivar: poner fxFlex="50" en properties-wrapper, fullWidthPage="false"
+            en app-property-item, y descomentar este bloque.
+            <div fxFlex="50" fxHide.xs #mapHost [ngClass]="atFooter ? 'fixed-footer' : (fixedMap ? 'sticky-map' : '')">
+              <div class="map-placeholder" *ngIf="!showMap">
+                <p>{{ mapLoading ? 'Cargando mapa...' : 'Mapa de oportunidades' }}</p>
+              </div>
+              <google-map *ngIf="showMap" [center]="center" [zoom]="zoom" [options]="mapOptions" width="100%">
+                  <map-marker *ngIf="newmarker"
+                      [title]="newmarker.title+ ' - ' +(newmarker.start_price | currency : 'EUR' : 'symbol' : '1.2-2')"
+                      [position]="{lat: newmarker.lat, lng: newmarker.lng}"
+                      (mapClick)="navigateTo(newmarker.route)"
+                      [options]="markerOptions2"/>
+                    @for (marker of markerPositions; track marker) {
+                      <map-marker
+                      [title]="marker.title+ ' - ' +(marker.start_price | currency : 'EUR' : 'symbol' : '1.2-2')"
+                      [position]="{lat: marker.lat, lng: marker.lng}"
+                      (mapClick)="navigateTo(marker.route)"
+                      [options]="markerOptions"/>
+                    }
+                </google-map>
+            </div>
+            ===== FIN MAPA =====
+            -->
+          </div>
+        </mat-sidenav-content>
+
+
+    </mat-sidenav-container>
+
+  </div>
+
+</div>
+
+<!-- OCULTO: Nos certifican / Hablan sobre nosotros
+<app-clients></app-clients>
+-->
+
+<app-get-in-touch></app-get-in-touch>

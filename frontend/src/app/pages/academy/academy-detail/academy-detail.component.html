@@ -1,0 +1,286 @@
+<div class="theme-container py-6" *ngIf="!loading && course">
+  
+  <!-- Botón volver -->
+  <div class="mb-3">
+    <button mat-button (click)="router.navigate(['/academy'])">
+      <mat-icon>arrow_back</mat-icon>
+      Volver a cursos
+    </button>
+  </div>
+
+  <!-- Miniatura como background - SIEMPRE VISIBLE -->
+  <div *ngIf="course.thumbnail_url" 
+    class="thumbnail-banner mb-4"
+    [style.background-image]="'url(' + course.thumbnail_url + ')'">
+  </div>
+
+  <div fxLayout="row" fxLayoutGap="24px" fxLayout.xs="column">
+    
+    <!-- Contenido principal -->
+    <div [fxFlex]="course.materials && course.materials.length > 0 && canAccessCourse() ? '66.66%' : '100%'" fxFlex.xs="100">
+      
+      <!-- Título del curso -->
+      <h1 class="mb-4" style="font-size: 2rem; font-weight: 600;">{{ course.title }}</h1>
+
+      <!-- Información del curso (precio y tags) -->
+      <mat-card class="mb-4">
+        <mat-card-content>
+          <div class="course-meta mb-3">
+            <span *ngIf="course.is_free" class="badge free">Gratis</span>
+            <span *ngIf="!course.is_free && !(course.has_access || course.is_purchased)" class="badge paid">{{ course.price }} €</span>
+            <span *ngIf="!course.is_free && (course.has_access || course.is_purchased)" class="badge purchased">Comprado</span>
+            <span *ngIf="course.tags && course.tags.length > 0" class="tags">
+              <mat-chip *ngFor="let tag of course.tags">{{ tag.tag_name }}</mat-chip>
+            </span>
+          </div>
+          <!-- Botón para agregar curso gratis a Mis Cursos -->
+          <div *ngIf="course.is_free && academyService.isAuthenticated() && !course.is_in_my_courses" class="mt-3">
+            <button mat-raised-button color="primary" (click)="addToMyCourses()">
+              <mat-icon>add</mat-icon>
+              Agregar a Mis Cursos
+            </button>
+          </div>
+          <!-- Mensaje si ya está en Mis Cursos -->
+          <div *ngIf="course.is_free && academyService.isAuthenticated() && course.is_in_my_courses" class="mt-3">
+            <mat-chip color="primary">✓ Agregado a Mis Cursos</mat-chip>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Reproductor de video - SOLO SI TIENE ACCESO -->
+      <mat-card class="mb-4" *ngIf="canAccessCourse()">
+        <mat-card-header>
+          <mat-card-title>Video del curso</mat-card-title>
+          <div *ngIf="videoProgress > 0" class="progress-info">
+            Progreso: {{ videoProgress }}%
+          </div>
+        </mat-card-header>
+        <mat-card-content>
+          
+          <!-- Video de YouTube -->
+          <div *ngIf="youtubeEmbedUrl" class="video-container">
+            <iframe 
+              [src]="youtubeEmbedUrl" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen
+              class="video-player">
+            </iframe>
+          </div>
+
+          <!-- Video local -->
+          <div *ngIf="course.video_url && !isYouTubeUrl(course.video_url)" class="video-container">
+            <video 
+              #videoPlayer
+              class="video-player"
+              controls
+              (loadedmetadata)="onVideoReady(videoPlayer)">
+              <source [src]="course.video_url" type="video/mp4">
+              Tu navegador no soporta la reproducción de video.
+            </video>
+          </div>
+
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Descripción del curso - SIEMPRE VISIBLE, DEBAJO DEL VIDEO -->
+      <mat-card class="mb-4" *ngIf="course.description">
+        <mat-card-header>
+          <mat-card-title>Descripción del curso</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div [innerHTML]="course.description"></div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Sección de Valoraciones -->
+      <mat-card class="mb-4">
+        <mat-card-header>
+          <mat-card-title>Valoraciones</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          
+          <!-- Resumen de valoraciones -->
+          <div class="mb-4" *ngIf="course.ratings && course.ratings.length > 0">
+            <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="16px">
+              <div>
+                <h2 style="font-size: 3rem; font-weight: bold; margin: 0; color: #333;">
+                  {{ course.average_rating || calculateAverageRating() | number:'1.1-1' }}
+                </h2>
+              </div>
+              <div>
+                <div fxLayout="row" fxLayoutGap="4px">
+                  <mat-icon *ngFor="let i of [1,2,3,4,5]" 
+                    [style.color]="i <= (course.average_rating || calculateAverageRating()) ? '#ffd700' : '#e0e0e0'">
+                    star
+                  </mat-icon>
+                </div>
+                <p style="margin: 8px 0 0 0; color: #666;">
+                  {{ course.ratings?.length || 0 }} {{ (course.ratings?.length || 0) === 1 ? 'valoración' : 'valoraciones' }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario para valorar (solo si está autenticado y tiene acceso) -->
+          <div *ngIf="academyService.isAuthenticated() && canAccessCourse()" class="mb-4" style="border-top: 1px solid #e0e0e0; padding-top: 16px;">
+            <h3>Tu valoración</h3>
+            <div fxLayout="column" fxLayoutGap="16px">
+              <!-- Estrellas para calificar -->
+              <div fxLayout="row" fxLayoutGap="4px">
+                <mat-icon 
+                  *ngFor="let i of [1,2,3,4,5]" 
+                  [style.color]="i <= userRating ? '#ffd700' : '#e0e0e0'"
+                  [style.cursor]="'pointer'"
+                 (click)="setUserRating(i)">
+                  star
+                </mat-icon>
+              </div>
+              
+              <!-- Comentario -->
+              <mat-form-field appearance="outline" style="width: 100%;">
+                <mat-label>Comentario (opcional)</mat-label>
+                <textarea matInput 
+                  [(ngModel)]="userComment" 
+                  rows="4"
+                  placeholder="Escribe tu comentario aquí..."></textarea>
+              </mat-form-field>
+              
+              <!-- Botón para enviar/actualizar valoración -->
+              <button 
+                mat-raised-button 
+                color="primary" 
+                [disabled]="userRating === 0"
+               (click)="submitRating()">
+                <mat-icon>edit</mat-icon>
+                {{ userExistingRating ? 'Actualizar valoración' : 'Enviar valoración' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Lista de valoraciones de estudiantes -->
+          <div *ngIf="course.ratings && course.ratings.length > 0" style="border-top: 1px solid #e0e0e0; padding-top: 16px;">
+            <h3>Valoraciones de estudiantes</h3>
+            <div fxLayout="column" fxLayoutGap="16px" class="mt-3">
+              <div *ngFor="let rating of course.ratings" style="border-bottom: 1px solid #f0f0f0; padding-bottom: 16px;">
+                <div fxLayout="row" fxLayoutGap="8px" fxLayoutAlign="start center" class="mb-2">
+                  <div fxLayout="row" fxLayoutGap="2px">
+                    <mat-icon 
+                      *ngFor="let i of [1,2,3,4,5]" 
+                      [style.color]="i <= rating.rating ? '#ffd700' : '#e0e0e0'"
+                      [style.font-size]="'20px'"
+                      [style.width]="'20px'"
+                      [style.height]="'20px'">
+                      star
+                    </mat-icon>
+                  </div>
+                  <span style="font-weight: 500;">{{ rating.student_name || 'Estudiante' }}</span>
+                  <span style="color: #999; font-size: 0.9rem;">{{ rating.created_at | date:'dd/MM/yyyy' }}</span>
+                </div>
+                <p *ngIf="rating.comment" style="margin: 8px 0 0 0; color: #333;">
+                  {{ rating.comment }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mensaje si no hay valoraciones -->
+          <div *ngIf="!course.ratings || course.ratings.length === 0" class="text-center py-4" style="color: #999;">
+            <p>Aún no hay valoraciones para este curso. ¡Sé el primero en valorarlo!</p>
+          </div>
+
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+    <!-- Panel de Materiales de Apoyo (solo si hay materiales y acceso) -->
+    <div fxFlex="33.33%" fxFlex.xs="100" *ngIf="canAccessCourse() && course.materials && course.materials.length > 0">
+      <mat-card style="position: sticky; top: 20px;">
+        <mat-card-header>
+          <mat-card-title>Materiales de Apoyo</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="materials-sidebar">
+            <div *ngFor="let material of course.materials" class="material-item mb-3 pb-3" style="border-bottom: 1px solid #e0e0e0;">
+              <div class="d-flex flex-column">
+                <div class="d-flex align-items-start mb-2">
+                  <mat-icon style="color: var(--brand-primary, #1d2532); font-size: 1.5rem; width: 1.5rem; height: 1.5rem; margin-right: 12px; flex-shrink: 0;">description</mat-icon>
+                  <div class="flex-grow-1" style="min-width: 0;">
+                    <h4 class="mb-1" style="font-size: 0.95rem; font-weight: 500; margin: 0;">{{ material.display_name || material.file_name }}</h4>
+                    <p class="mb-0 text-muted" style="font-size: 0.85rem; margin: 0;">
+                      {{ material.file_name }}
+                    </p>
+                    <p class="mb-1 text-muted" style="font-size: 0.8rem;" *ngIf="material.file_size">
+                      {{ formatFileSize(material.file_size) }}
+                    </p>
+                    <p *ngIf="material.description" class="mb-2 text-muted" style="font-size: 0.8rem;">
+                      {{ material.description }}
+                    </p>
+                  </div>
+                </div>
+                <a 
+                  mat-raised-button 
+                  color="primary" 
+                  [href]="getMaterialUrl(material)"
+                  target="_blank"
+                  download
+                  class="text-decoration-none" style="width: 100%;">
+                  <mat-icon>download</mat-icon>
+                  Descargar
+                </a>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+  </div>
+
+  <!-- Acceso restringido -->
+  <mat-card *ngIf="!canAccessCourse()">
+    <mat-card-content class="text-center py-6">
+      <mat-icon style="font-size: 64px; width: 64px; height: 64px; color: #ff9800;">lock</mat-icon>
+      <h2>Este curso requiere acceso</h2>
+      <p *ngIf="!academyService.isAuthenticated()">
+        Debes iniciar sesión como estudiante de la academia para acceder a este curso.
+      </p>
+      <p *ngIf="academyService.isAuthenticated() && !course.is_free && (!course.has_access && !course.is_purchased)">
+        Este curso requiere un pago. Haz clic en el botón para proceder con la compra.
+      </p>
+      
+      <div class="actions mt-4">
+        <button 
+          *ngIf="!academyService.isAuthenticated()"
+          mat-raised-button 
+          color="primary" 
+         (click)="goToLogin()"
+          class="mr-2">
+          Iniciar Sesión
+        </button>
+        <button 
+          *ngIf="!academyService.isAuthenticated()"
+          mat-raised-button 
+         (click)="goToRegister()"
+          class="mr-2">
+          Registrarse
+        </button>
+        <button 
+          *ngIf="academyService.isAuthenticated() && !course.is_free && (!course.has_access && !course.is_purchased)"
+          mat-raised-button 
+          color="accent" 
+         (click)="goToPurchase()">
+          Comprar Curso
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+</div>
+
+<!-- Loading -->
+<div *ngIf="loading" fxLayout="row" fxLayoutAlign="center center" class="py-12">
+  <app-loader [size]="64"></app-loader>
+</div>
+

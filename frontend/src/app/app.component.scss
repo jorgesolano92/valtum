@@ -1,0 +1,248 @@
+/* Cookie consent — estilos fijos (sin interpolar brand.slug en CSS) */
+.brand-cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99999;
+  background: var(--brand-primary, #1d2532);
+  color: #e5e7eb;
+  padding: 18px 20px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+  display: none;
+  box-sizing: border-box;
+  font-family: inherit;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+.brand-cookie-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.brand-cookie-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  flex: 1 1 460px;
+  min-width: 280px;
+}
+
+.brand-cookie-banner a {
+  color: var(--brand-accent, #b0946a);
+  text-decoration: underline;
+}
+
+.brand-cookie-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.brand-cookie-btn {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+
+  &:hover {
+    opacity: 0.92;
+  }
+}
+
+.brand-cookie-btn-accept {
+  background: var(--brand-accent, #b0946a);
+  color: #1d2532;
+}
+
+.brand-cookie-btn-reject {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid rgba(176, 148, 106, 0.55);
+}
+
+.brand-cookie-btn-config {
+  background: transparent;
+  color: var(--brand-accent, #b0946a);
+  border: 1px solid var(--brand-accent, #b0946a);
+}
+
+.brand-cookie-btn-save {
+  background: var(--brand-accent, #b0946a);
+  color: #1d2532;
+}
+
+.brand-cookie-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: inherit;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+.brand-cookie-panel {
+  background: #fff;
+  color: #1f2937;
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: 14px;
+  padding: 26px;
+}
+
+.brand-cookie-panel h2 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  color: var(--brand-primary, #1d2532);
+}
+
+.brand-cookie-intro {
+  font-size: 0.88rem;
+  color: #4b5563;
+  margin: 0 0 16px;
+  line-height: 1.55;
+}
+
+.brand-cookie-cat {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+}
+
+.brand-cookie-cat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-cookie-cat-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--brand-primary, #1d2532);
+}
+
+.brand-cookie-cat p {
+  margin: 8px 0 0;
+  font-size: 0.83rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.brand-cookie-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: #6b7280;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.brand-cookie-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex: 0 0 auto;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+}
+
+.brand-cookie-slider {
+  position: absolute;
+  inset: 0;
+  background: #cbd5e1;
+  border-radius: 26px;
+  transition: 0.2s;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+}
+
+.brand-cookie-switch input:checked + .brand-cookie-slider {
+  background: var(--brand-accent, #b0946a);
+}
+
+.brand-cookie-switch input:checked + .brand-cookie-slider::before {
+  transform: translateX(20px);
+}
+
+.brand-cookie-switch input:disabled + .brand-cookie-slider {
+  background: var(--brand-accent, #b0946a);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.brand-cookie-modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 560px) {
+  .brand-cookie-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .brand-cookie-btns {
+    width: 100%;
+  }
+
+  .brand-cookie-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .brand-cookie-modal-actions {
+    flex-direction: column;
+
+    .brand-cookie-btn {
+      width: 100%;
+    }
+  }
+}

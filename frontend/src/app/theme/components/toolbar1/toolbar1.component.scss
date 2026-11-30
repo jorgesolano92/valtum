@@ -1,0 +1,85 @@
+:host {
+  display: block;
+}
+
+.valtum-toolbar {
+  background: #fff !important;
+  border-bottom: 1px solid #e4e7ec;
+  height: auto !important;
+  min-height: 72px;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0;
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+:host ::ng-deep #main-toolbar.valtum-toolbar,
+:host.valtum-toolbar,
+#main-toolbar.valtum-toolbar {
+  overflow: visible !important;
+}
+
+.valtum-toolbar-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px clamp(16px, 4vw, 48px);
+}
+
+.valtum-toolbar-left {
+  gap: 24px;
+  flex: 1;
+  min-width: 0;
+}
+
+.valtum-toolbar-actions {
+  flex-shrink: 0;
+}
+
+.valtum-link-btn {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a2438;
+  text-decoration: none;
+  padding: 8px 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    color: #7e6437;
+  }
+}
+
+.valtum-register-btn {
+  background: #a8895a;
+  color: #1a2438 !important;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 11px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    background: #b99a6a;
+  }
+}
+
+.valtum-fav {
+  color: #1a2438;
+}
+
+::ng-deep .valtum-toolbar .horizontal-menu {
+  a, button, .mat-mdc-button {
+    font-family: Manrope, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a2438;
+    text-transform: none;
+  }
+}

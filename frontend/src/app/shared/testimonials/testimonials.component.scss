@@ -1,0 +1,106 @@
+.testimonials-carousel{
+  //background-color: aqua;
+    .swiper-container{
+        padding-bottom: 50px;
+        .content{
+            //max-width: 650px;
+            margin: 0 auto;
+            /* img{
+                border-radius: 50%;
+                width: 140px;
+                height: 140px;
+            } */
+            .quote{
+                font-size: 50px;
+                line-height: 14px;
+                &.open{
+                    margin-top: 24px;
+                }
+                &.close{
+                    margin-bottom: 24px;
+                }
+            }
+            .text{
+                font-weight: 500;
+                color: var(--brand-primary, #1d2532);
+                max-width: 80%;
+            }
+            .author{
+                text-transform: uppercase;
+            }
+        }
+    }
+}
+
+.id-carrusel{
+  color: color-mix(in srgb, var(--brand-primary, #1d2532) 35%, transparent);
+  font-weight: 700;
+  font-size: 6rem;
+  padding-top: 3rem;
+}
+
+
+.title-carrusel{
+  color: var(--brand-primary, #1d2532);
+  font-weight: 700;
+  font-size: 3rem;
+}
+
+.carousel-nav {
+  z-index: 1000;
+  padding: 0 !important;
+  margin: 0;
+  margin-left: 1rem;
+  max-width: 2rem;
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  background: #fff;
+  color: var(--brand-primary, #1d2532);
+  opacity: 1;
+  border-radius: 0;
+  border: 1px solid var(--brand-primary, #1d2532);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  mat-icon {
+    text-align: center;
+    font-size: 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    margin: 0;
+    line-height: 1.5rem;
+  }
+}
+
+.carousel-nav.swiper-button-prev,
+.carousel-nav--active {
+  margin-left: 0;
+  background: var(--brand-primary, #1d2532);
+  color: #fff;
+  border-color: var(--brand-primary, #1d2532);
+}
+
+.btn-primary{
+  width: 150px;
+  height: 60px;
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: 10px;
+  border: solid 3px var(--brand-primary, #1d2532);
+  line-height: 56px;
+  color: #fff;
+  box-shadow: 0 8px 16px #60617029,0 2px 4px #28293d0a;
+  background-color: var(--brand-primary, #1d2532);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  //padding: 1.5rem 2.5rem 1.5rem 2.5rem;
+}
+
+.swiper-container-horizontal > .swiper-pagination-bullets {
+    display: none;
+}

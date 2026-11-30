@@ -1,47 +1,15 @@
-/vendor/
-node_modules/
-npm-debug.log
-yarn-error.log
-
-# Laravel 4 specific
-bootstrap/compiled.php
-app/storage/
-
-# Laravel 5 & Lumen specific
-public/storage
-public/hot
-public/register-campaign
-public/register-campaign2
-public/oportunidades-inmobiliarias
-public/oportunidades-inmobiliarias_del/
-# Laravel 5 & Lumen specific with changed public path
-public_html/storage
-public_html/hot
-
-storage/*.key
-storage/logs/*
-storage/framework/cache/*
-storage/framework/sessions/*
-storage/framework/views/*
-!storage/logs/.gitignore
-!storage/framework/cache/.gitignore
-!storage/framework/sessions/.gitignore
-!storage/framework/views/.gitignore
+# leftovers at monorepo root (local-only)
 .env
 .env_*
-!.env.example
-!.env.valtum.example
 sftp-config.json
 sftp-config*.json
-scripts/_tmp_*
-Homestead.yaml
-Homestead.json
-/.vagrant
-.phpunit.result.cache
-.idea
-
-public/wp-documents
-public/documents
-public/uploads
 error/
+storage/
+robots.txt
 *.txt
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

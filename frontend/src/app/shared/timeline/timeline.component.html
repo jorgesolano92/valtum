@@ -1,0 +1,162 @@
+﻿<div class="px-3 pt-6 pb-6 bg-blue steps-section" >
+
+	<div class="section">
+	  <div class="px-3">
+	      <div class="theme-container text-center">
+	          <h1 style="font-size: 24px; display: inline-block;" class="text-center fw-400 fc-primary">Consigue tu inmueble en</h1>
+	          <h1 style="font-size: 24px; display: inline-block;" class="text-center fw-700 fc-primary">&nbsp;6 sencillos pasos</h1>
+	      </div>
+	  </div>
+	</div>
+
+	<div class="theme-container text-center">
+
+		<div class="properties-carousel visible-xs">
+		    <div class="swiper-container h-100 carousel-outer" [swiper]="config">
+		        <div class="swiper-wrapper h-100">
+		            <div class="swiper-slide"><div style="padding:0 40px;" class="step-container" [ngClass]="selectedStep >= 1 ? '' : 'unselected'" (click)="selectStep(1)">
+				    	<div class="icon-container">
+				    		<img src="assets/timeline/1.svg" alt="">
+				    		<span>Comienzo del proceso</span>
+				    	</div>
+
+				    	<span class="step-text">Haz tu oferta</span>
+			    	</div></div>
+
+			    	<div class="swiper-slide"><div style="padding:0 40px;" class="step-container" [ngClass]="selectedStep >= 2 ? '' : 'unselected'" (click)="selectStep(2)">
+				    	<div class="icon-container">
+				    		<img src="assets/timeline/2.svg" alt="">
+				    		<span>2-3 días</span>
+				    	</div>
+
+				    	<span class="step-text">Revisión de la oferta</span>
+			    	</div></div>
+
+			    	<div class="swiper-slide"><div style="padding:0 40px;" class="step-container" [ngClass]="selectedStep >= 3 ? '' : 'unselected'" (click)="selectStep(3)">
+				    	<div class="icon-container">
+				    		<img src="assets/timeline/3.svg" alt="">
+				    		<span>3-4 meses</span>
+				    	</div>
+
+				    	<span class="step-text">Adjudicación</span>
+			    	</div></div>
+
+			    	<div class="swiper-slide"><div style="padding:0 40px;" class="step-container" [ngClass]="selectedStep >= 4 ? '' : 'unselected'" (click)="selectStep(4)">
+				    	<div class="icon-container">
+				    		<img src="assets/timeline/4.svg" alt="">
+				    		<span>30 días</span>
+				    	</div>
+
+				    	<span class="step-text">Toma de posesión</span>
+			    	</div></div>
+
+			    	<div class="swiper-slide"><div style="padding:0 40px;" class="step-container" [ngClass]="selectedStep >= 5 ? '' : 'unselected'" (click)="selectStep(5)">
+				    	<div class="icon-container">
+				    		<img src="assets/timeline/5.svg" alt="">
+				    		<span>45 días</span>
+				    	</div>
+
+				    	<span class="step-text">Inscipción del inmueble</span>
+			    	</div></div>
+
+			    	<div class="swiper-slide"><div style="padding:0 40px;" class="step-container" [ngClass]="selectedStep >= 6 ? '' : 'unselected'" (click)="selectStep(6)">
+				    	<div class="icon-container">
+				    		<img src="assets/timeline/6.svg" alt="">
+				    		<span></span>
+				    	</div>
+
+				    	<span class="step-text">Reforma del inmueble</span>
+			    	</div></div>
+		        </div>
+		        <br>
+		        <br>
+		        <div class="swiper-pagination gray"></div>
+
+		    </div>
+		</div>
+
+
+		<div class="flex-container-timeline">
+		    <div class="timeline-menu hidden-xs hidden-sm">
+		    	<div class="step-container" [ngClass]="selectedStep >= 1 ? '' : 'unselected'" (click)="selectStep(1)">
+			    	<div class="icon-container">
+			    		<img src="assets/timeline/1.svg" alt="">
+			    		<span>Comienzo del <br> proceso</span>
+			    	</div>
+
+			    	<span class="step-text">Haz tu oferta</span>
+		    	</div>
+
+		    	<div class="step-container" [ngClass]="selectedStep >= 2 ? '' : 'unselected'" (click)="selectStep(2)">
+			    	<div class="icon-container">
+			    		<img src="assets/timeline/2.svg" alt="">
+			    		<span>2-3 días</span>
+			    	</div>
+
+			    	<span class="step-text">Revisión de la oferta</span>
+		    	</div>
+
+		    	<div class="step-container" [ngClass]="selectedStep >= 3 ? '' : 'unselected'" (click)="selectStep(3)">
+			    	<div class="icon-container">
+			    		<img src="assets/timeline/3.svg" alt="">
+			    		<span>3-4 meses</span>
+			    	</div>
+
+			    	<span class="step-text">Adjudicación</span>
+		    	</div>
+
+		    	<div class="step-container" [ngClass]="selectedStep >= 4 ? '' : 'unselected'" (click)="selectStep(4)">
+			    	<div class="icon-container">
+			    		<img src="assets/timeline/4.svg" alt="">
+			    		<span>30 días</span>
+			    	</div>
+
+			    	<span class="step-text">Toma de posesión</span>
+		    	</div>
+
+		    	<div class="step-container" [ngClass]="selectedStep >= 5 ? '' : 'unselected'" (click)="selectStep(5)">
+			    	<div class="icon-container">
+			    		<img src="assets/timeline/5.svg" alt="">
+			    		<span>45 días</span>
+			    	</div>
+
+			    	<span class="step-text">Inscipción del inmueble</span>
+		    	</div>
+
+		    	<div class="step-container" [ngClass]="selectedStep >= 6 ? '' : 'unselected'" (click)="selectStep(6)">
+			    	<div class="icon-container">
+			    		<img src="assets/timeline/6.svg" alt="">
+			    		<span></span>
+			    	</div>
+
+			    	<span class="step-text">Reforma del inmueble</span>
+		    	</div>
+		    </div>
+
+		    <div class="timeline-content">
+		    	<div class="step-desciption">
+
+		    		<div class="text-desciption">
+
+		    			<span>{{textos[selectedStep-1].step}}</span>
+
+		    			<h3>{{textos[selectedStep-1].title}}</h3>
+
+		    			<p>
+		    				{{textos[selectedStep-1].desc}}
+		    			</p>
+		    			
+		    		</div>
+		    		
+		    		<div class="logo-container" *ngIf="brand.timelineLogoFile">
+		    			<img [src]="'assets/timeline/' + brand.timelineLogoFile" [alt]="brand.name">
+		    		</div>
+		    	</div>
+		    </div>
+
+		</div>
+	</div>
+</div>
+
+<br>
+<br>

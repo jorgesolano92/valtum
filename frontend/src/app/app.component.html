@@ -1,0 +1,71 @@
+﻿<div id="app" class="app" [dir]="(settings.rtl) ? 'rtl' : 'ltr'"
+            [ngClass]="[settings.theme, 'toolbar-'+settings.toolbar]"
+            [class.main-toolbar-fixed]="settings.mainToolbarFixed">
+    <router-outlet></router-outlet>
+    <ng-progress
+        [spinner]="false"
+        [meteor]="false"
+        color="#e91e63"></ng-progress>
+
+    <div id="brand-cookie-banner" class="brand-cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+      <div class="brand-cookie-wrap">
+        <p>
+          Utilizamos cookies propias y de terceros para analizar nuestros servicios y mostrarle publicidad relacionada con sus preferencias en base a un perfil elaborado a partir de sus hábitos de navegación (por ejemplo, páginas visitadas). Para más información consulte la <a href="/cookie-policy">política de cookies</a>. Puede aceptar todas las cookies pulsando el botón “Aceptar”, rechazar su uso pulsando el botón “Rechazar” y configurarlas pulsando el botón “Configurar”.
+        </p>
+        <div class="brand-cookie-btns">
+          <button type="button" class="brand-cookie-btn brand-cookie-btn-accept" (click)="cookieAcceptAll()">Aceptar</button>
+          <button type="button" class="brand-cookie-btn brand-cookie-btn-config" (click)="cookieOpenSettings()">Configurar</button>
+          <button type="button" class="brand-cookie-btn brand-cookie-btn-reject" (click)="cookieRejectAll()">Rechazar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="brand-cookie-modal" class="brand-cookie-modal" role="dialog" aria-modal="true" aria-label="Configuración de cookies">
+      <div class="brand-cookie-panel">
+        <h2>Configuración de cookies</h2>
+        <p class="brand-cookie-intro">
+          Active o desactive las categorías de cookies y guarde su selección. Las cookies técnicas son necesarias para el funcionamiento del sitio y no pueden desactivarse. Puede cambiar esta configuración o retirar su consentimiento en cualquier momento.
+        </p>
+
+        <div class="brand-cookie-cat">
+          <div class="brand-cookie-cat-head">
+            <h3>Cookies técnicas y funcionales</h3>
+            <label class="brand-cookie-switch">
+              <input type="checkbox" id="brand-cat-tecnicas" checked disabled>
+              <span class="brand-cookie-slider"></span>
+            </label>
+          </div>
+          <p>Permiten la navegación y el uso de las funciones básicas del sitio. Son imprescindibles para el correcto funcionamiento del portal.</p>
+          <span class="brand-cookie-tag">Siempre activas</span>
+        </div>
+
+        <div class="brand-cookie-cat">
+          <div class="brand-cookie-cat-head">
+            <h3>Cookies analíticas</h3>
+            <label class="brand-cookie-switch">
+              <input type="checkbox" id="brand-cat-analytics">
+              <span class="brand-cookie-slider"></span>
+            </label>
+          </div>
+          <p>Permiten medir y analizar estadísticas de navegación (p. ej. Google Analytics) para mejorar el sitio. Se activan solo con su consentimiento.</p>
+        </div>
+
+        <div class="brand-cookie-cat">
+          <div class="brand-cookie-cat-head">
+            <h3>Cookies de publicidad / marketing</h3>
+            <label class="brand-cookie-switch">
+              <input type="checkbox" id="brand-cat-marketing">
+              <span class="brand-cookie-slider"></span>
+            </label>
+          </div>
+          <p>Permiten gestionar publicidad personalizada según sus intereses. Se activan solo con su consentimiento.</p>
+        </div>
+
+        <div class="brand-cookie-modal-actions">
+          <button type="button" class="brand-cookie-btn brand-cookie-btn-reject" (click)="cookieRejectAll()">Rechazar todas</button>
+          <button type="button" class="brand-cookie-btn brand-cookie-btn-save" (click)="cookieSaveSelection()">Guardar selección</button>
+          <button type="button" class="brand-cookie-btn brand-cookie-btn-accept" (click)="cookieAcceptAll()">Aceptar todas</button>
+        </div>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/icono-valtum.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700" rel="stylesheet"> -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- Google Maps JS se carga bajo demanda (GoogleMapsLoaderService) para evitar Dynamic Map loads innecesarios -->
+
+  <!-- Analytics/marketing se inyectan en AppComponent.applyConsent según brand.gtmId / brand.overtrackingId -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+  <div class="spinner-wrapper" id="preloader">
+    <div class="preloader-inner">
+      <valtum-loader aria-label="Cargando contenido" style="--valtum-loader-size:96px"></valtum-loader>
+      <span class="preloader-caption">Cargando</span>
+    </div>
+  </div>
+  <script src="assets/loader/valtum-loader.js"></script>
+
+<!-- Elfsight se carga condicionalmente desde AppComponent si brand.elfsightEnabled -->
+<script src="https://momentjs.com/downloads/moment-with-locales.js" async></script>
+<script src="https://momentjs.com/downloads/moment-timezone-with-data-1970-2030.js" async></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/locale/es.js"></script>
+
+</body>
+</html>

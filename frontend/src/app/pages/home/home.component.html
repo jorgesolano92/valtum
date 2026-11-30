@@ -1,0 +1,120 @@
+<section class="vh-home">
+  <div class="vh-hero">
+    <span class="vh-eyebrow">ACTIVOS HOY. VALOR MAÑANA.</span>
+    <h1>Tu próxima oportunidad de inversión empieza aquí</h1>
+    <p class="vh-hero-lead">
+      Activos seleccionados de entidades financieras y concursos de acreedores,
+      con asesoramiento jurídico durante todo el proceso de compra.
+    </p>
+
+    <div class="vh-search-wrap">
+      <div class="vh-tabs">
+        <button type="button"
+                class="vh-tab"
+                *ngFor="let tab of homeTabs"
+                [class.is-active]="activeTab.key === tab.key"
+                (click)="selectTab(tab)">{{ tab.label }}</button>
+      </div>
+
+      <form class="vh-search"
+            (submit)="onHomeSearch($event, ubicacion.value, precioMin.value, precioMax.value)">
+        <label>
+          <span>TIPO</span>
+          <select (change)="onHomeCategoryChange($any($event.target).value)">
+            <option value="0">Todos los tipos</option>
+            <option *ngFor="let category of categoryList" [value]="category.id">{{ category.name }}</option>
+          </select>
+        </label>
+        <label>
+          <span>UBICACIÓN</span>
+          <input #ubicacion name="ubic" placeholder="Provincia o municipio" />
+        </label>
+        <label>
+          <span>PRECIO MÍN.</span>
+          <input #precioMin name="min" type="number" min="0" step="1000" placeholder="0 €" />
+        </label>
+        <label>
+          <span>PRECIO MÁX.</span>
+          <input #precioMax name="max" type="number" min="0" step="1000" placeholder="Sin límite" />
+        </label>
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="vh-section" id="resultados">
+    <div class="vh-section-head">
+      <h2>Oportunidades destacadas</h2>
+      <span class="vh-section-note">Próximamente: relojes, vehículos y maquinaria</span>
+    </div>
+
+    <div class="vh-grid" *ngIf="filteredFeatured?.length; else noFeatured">
+      <app-property-item
+        *ngFor="let property of filteredFeatured; trackBy: trackByProperty"
+        [property]="property"
+        [viewType]="'grid'"
+        [viewColChanged]="25">
+      </app-property-item>
+    </div>
+
+    <ng-template #noFeatured>
+      <div class="vh-empty">
+        <strong>No hay oportunidades con estos filtros</strong>
+        <span>Amplíe el rango de precio o hable con un asesor: muchas operaciones no se publican.</span>
+        <button type="button" class="vh-btn-dark" (click)="scrollToAdvisor()">Hablar con un asesor</button>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="vh-section vh-section--tight">
+    <div class="vh-section-head">
+      <h2>Cómo le acompañamos</h2>
+      <span class="vh-section-note">
+        Nuestro equipo jurídico está a su lado en cada fase de la adquisición,
+        con información transparente y actualizada.
+      </span>
+    </div>
+    <div class="vh-steps">
+      <article *ngFor="let step of steps">
+        <span class="vh-step-label">{{ step.n }}</span>
+        <strong>{{ step.title }}</strong>
+        <p>{{ step.text }}</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="vh-asesor" id="asesor">
+    <div>
+      <strong>Habla con un asesor</strong>
+      <span>Le llamamos en menos de 24 h.</span>
+    </div>
+
+    <form *ngIf="!advisorSent" class="vh-asesor-form"
+          (submit)="onAdvisorSubmit($event, nombre.value, telefono.value)">
+      <input #nombre name="nombre" placeholder="Nombre" />
+      <input #telefono name="telefono" type="tel" placeholder="Teléfono" />
+      <button type="submit">Solicitar llamada</button>
+      <span class="vh-asesor-error" *ngIf="advisorError">⚠ {{ advisorError }}</span>
+    </form>
+
+    <div *ngIf="advisorSent" class="vh-asesor-ok">
+      <strong>✓ Solicitud recibida</strong>
+      <span>Un asesor le llamará en menos de 24 h.</span>
+    </div>
+  </div>
+
+  <div class="vh-faq">
+    <h2>Preguntas frecuentes</h2>
+    <div class="vh-faq-list">
+      <details *ngFor="let faq of faqs; let i = index" [attr.open]="i === 0 ? true : null">
+        <summary><span>{{ faq.q }}</span><span>+</span></summary>
+        <p>{{ faq.a }}</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="vh-services">
+    <app-our-services></app-our-services>
+  </div>
+</section>
+

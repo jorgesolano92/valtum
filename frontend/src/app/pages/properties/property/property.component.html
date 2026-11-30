@@ -1,0 +1,608 @@
+﻿<!-- Asi comprueba la home que componente mostrar
+    Debemos tener algo como *ngIf="settings.tipoVenta ==1
+  <app-header-image *ngIf="settings.header == 'image'" property.auction_type_id == 1 -->
+<!-- <app-header-image *ngIf="property.auction_type_id == 1" -->
+
+<app-header-image
+                  [backgroundImage]="brand.headerImage"
+                  [bgImageAnimate]="false"
+                  [contentOffsetToTop]="true"
+                  [title]="''"
+                  [desc]="''">
+</app-header-image>
+
+<div class="px-3">
+    <div class="theme-container" *ngIf="property">
+        <!-- Card titulo -->
+        <mat-card fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center" class="p-3 mt-4">
+          <div>
+
+              <div *ngIf="this.property?.auction_type_id==1" class="type-subasta">Subasta</div>
+              <div *ngIf="this.property?.auction_type_id==2" class="type-venta">Venta directa</div>
+              <div *ngIf="this.property?.auction_type_id==3" class="type-cesion">Cesión de remate</div>
+
+              <h3 class="uppercase fc-primary fw-700 fs-1-5x pb-3" ngClass.xs="text-center">{{property?.title}}</h3>
+              <div fxLayout="row" fxLayoutAlign.xs="center" class="address mb-0 ocultar-en-movil">
+                  <mat-icon class="fc-primary">location_on</mat-icon>
+                  <div class="mr-7 fc-primary">{{property?.city}}, {{property?.province}} <!-- {{property|json}} --> </div>
+                  <div class="fc-primary">Referencia: {{property?.auto}}</div>
+              </div>
+
+              <div class="address mb-0 mostrar-en-movil text-center">
+                  <mat-icon class="fc-primary">location_on</mat-icon>
+                  <div class="fc-primary">{{property?.city}}, {{property?.province}} <!-- {{property|json}} --> </div>
+                  <div style="clear: both;"></div>
+                  <div class="mt-3 fc-primary">Referencia: {{property?.auto}}</div>
+              </div>
+          </div>
+
+          <div fxLayout="column" fxLayoutAlign.xs="center center" class="mx-3">
+            <!--  -->
+              <!-- <p>Descuento: {{(((property?.appraisal_value.sale-property?.start_price.sale)*100)/property?.appraisal_value.sale) | currency : 'EUR' : 'symbol' : '1.0'}}</p> -->
+              <!-- Para auction_type_id = 4 - Burbujas separadas de TASACIÓN y DEUDA -->
+              <div *ngIf="property?.auction_type_id == 4" class="btn ocultar-en-movil">
+                <div fxLayout="row" fxLayoutAlign="center center" style="gap: 8px;">
+                  <span style="background-color: #ed431d !important; border-color: #ed431d !important;" class="btn-title fw-700 mb-3 fs-1-5x p-2">
+                    Tasación: {{(property?.discount_appraisal_percentage || 0) | number:'1.0-0'}}%
+                  </span>
+                  <span style="background-color: #ed431d !important; border-color: #ed431d !important;" class="btn-title fw-700 mb-3 fs-1-5x p-2">
+                    Deuda: {{(property?.discount_debt_percentage || 0) | number:'1.0-0'}}%
+                  </span>
+                </div>
+              </div>
+
+              <div *ngIf="property?.auction_type_id == 4" class="btn mostrar-en-movil">
+                <div fxLayout="row" fxLayoutAlign="center center" style="gap: 8px;">
+                  <span style="background-color: #ed431d !important; border-color: #ed431d !important; line-height: 32px;" class="btn-title fw-700 mt-3 mb-3 fs-1-5x p-2">
+                    Tasación: {{(property?.discount_appraisal_percentage || 0) | number:'1.0-0'}}%
+                  </span>
+                  <span style="background-color: #ed431d !important; border-color: #ed431d !important; line-height: 32px;" class="btn-title fw-700 mt-3 mb-3 fs-1-5x p-2">
+                    Deuda: {{(property?.discount_debt_percentage || 0) | number:'1.0-0'}}%
+                  </span>
+                </div>
+              </div>
+
+              <!-- Para otros tipos de subasta - Descuento original -->
+              <div *ngIf="property?.auction_type_id != 4 && property?.appraisal_value > 1" class="btn ocultar-en-movil">
+                <span style="background-color: #ed431d !important; border-color: #ed431d !important;" class="btn-title fw-700 mb-3 fs-1-5x p-2">{{(((property?.appraisal_value-property?.start_price)*100)/property?.appraisal_value) | number:'1.0-0'}}% de Dto.</span>
+              </div>
+
+              <div *ngIf="property?.auction_type_id != 4 && property?.appraisal_value > 1" class="btn mostrar-en-movil">
+                <span style="background-color: #ed431d !important; border-color: #ed431d !important; line-height: 32px;" class="btn-title fw-700 mt-3 mb-3 fs-1-5x p-2">-{{(((property?.appraisal_value-property?.start_price)*100)/property?.appraisal_value) | number:'1.0-0'}}% de Dto.</span>
+              </div>
+              <!-- <div *ngIf="property?.appraisal_value > 1" class="pt-6 pb-6">1</div> -->
+              <!-- <p>Descuento: {{(((property?.appraisal_value.sale-property?.start_price.sale)*100)/property?.appraisal_value.sale) | number:'1.0-0'}}%</p> -->
+           <!--    <h2 *ngIf="settings.currency == 'USD'" class="primary-color price">
+                  <span *ngIf="property?.priceDollar.sale">{{property?.priceDollar.sale | currency : 'USD' : 'symbol' : '1.0'}}</span>
+                  <span *ngIf="property?.priceDollar.rent">{{property?.priceDollar.rent | currency : 'USD' : 'symbol' : '1.0'}} /month</span>
+              </h2>
+              <h2 *ngIf="settings.currency == 'EUR'" class="primary-color price">
+                  <span *ngIf="property?.priceEuro.sale">{{property?.priceEuro.sale | currency : 'EUR' : 'symbol' : '1.0'}}</span>
+                  <span *ngIf="property?.priceEuro.rent">{{property?.priceEuro.rent | currency : 'EUR' : 'symbol' : '1.0'}} /month</span>
+              </h2>
+              <p>Referencia:</p> -->
+          </div>
+          <button *ngIf="!sidenavOpen" mat-raised-button color="primary" (click)="sidenav.toggle()">
+              <!-- <mat-icon>more_vert</mat-icon> -->
+              Mas información
+          </button>
+        </mat-card>
+        <!-- Fin Card titulo -->
+
+        <!-- Sidebar -->
+        <mat-sidenav-container class="single-property mt-3">
+            <mat-sidenav #sidenav [opened]="sidenavOpen" [mode]="sidenavOpen ? 'side' : 'over'" position="end" autoFocus="false" (openedChange)="onOpenedChange()">
+                <button fxHide="false" fxHide.gt-sm="true" mat-mini-fab color="warn" class="close" (click)="sidenav.close()">
+                    <mat-icon>close</mat-icon>
+                </button>
+                <ng-scrollbar pointerEventsMethod="scrollbar" autoHeightDisabled="false" class="mat-elevation-z1">
+                <mat-card class="p-3">
+                    <!-- Precio minimo -->
+                    <div class="widget">
+                      <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center" class="p-3 mt-4 fc-primary ocultar-en-movil">
+                        <div style="margin-top: 6px;">
+                          <p style="margin-bottom:22px;">Precio mínimo: </p>
+                          <p style="margin-bottom:22px;">Tasación:</p>
+                          <!-- <p *ngIf="property?.max_bid" style="margin-bottom:22px;">Mejor Oferta:</p> -->
+                        </div>
+                        <div class="text-right">
+                          <p class="fw-700 fs-1x"><span *ngIf="property?.start_price">{{property?.start_price | currency : 'EUR' : 'symbol' : '1.0'}}</span></p>
+                          <p class="fw-700 fs-1x">{{property?.appraisal_value | currency : 'EUR' : 'symbol' : '1.0'}}</p>
+                          <!-- <p *ngIf="property?.max_bid" class="fw-700 fs-1x">{{property?.max_bid | currency : 'EUR' : 'symbol' : '1.0'}}</p> -->
+                        </div>
+                      </div>
+
+                      <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center" class="p-3 mt-4 fc-primary mostrar-en-movil">
+                        <div class="text-center">
+                          <p class="fw-700 fs-1x"><span *ngIf="property?.start_price"><small style="font-weight: 300;">Precio mínimo:</small> {{property?.start_price | currency : 'EUR' : 'symbol' : '1.0'}}</span></p>
+                          <p class="fw-700 fs-1x"><small style="font-weight: 300;">Tasación:</small> {{property?.appraisal_value | currency : 'EUR' : 'symbol' : '1.0'}}</p>
+
+                          <!-- <p *ngIf="property?.max_bid" class="fw-700 fs-1x"><small style="font-weight: 300;">Mejor Oferta:</small> {{property?.max_bid | currency : 'EUR' : 'symbol' : '1.0'}}</p> -->
+                        </div>
+                      </div>
+
+                      <!-- Para auction_type_id = 4 - Monto de deuda -->
+                      <div *ngIf="property?.auction_type_id == 4" class="p-3 mt-3 text-center">
+                        <p class="fs-1x fc-secondary">Deuda: </p>
+                        <div class="p-0 pt-2 fc-primary">
+                            <p class="fw-700 fs-2x">{{ property.debt_amount | currency : 'EUR' : 'symbol' : '1.2-2' }}</p>
+                        </div>
+                      </div>
+
+                      <!-- Para otros tipos de subasta - Tiempo restante -->
+                      <div *ngIf="property?.auction_type_id != 4" class="p-3 mt-3 text-center">
+                        <p class="fs-1x fc-secondary">Tiempo restante: </p>
+                        <div class="p-0 pt-2 fc-primary">
+                            <p class="left-time1-{{ property?.guid }} fw-700 fs-2x"></p>
+                        </div>
+                      </div>
+
+                      <div class="mt-3 text-center">
+                        <p class="fs-1x fw-500 fc-primary">¿Quieres hacer una oferta?</p>
+                        <p *ngIf="property.my_last_bid">Mi última oferta: {{property.my_last_bid | currency : 'EUR'}}</p>
+                      </div>
+                      <!-- Comprobamos si el usuario esta registrado -->
+                      <mat-card *ngIf="!this.userService.isLoggedIn" class="p-3 mt-3 text-center bg-sky">
+                        <div class="btn">
+                          <p class="btn-title fs-0-8x fw-500 mt-3 mb-3 uppercase"><a href="/register">Regístrate para participar</a></p>
+                        </div>
+                        <mat-card-content class="p-0 pt-2 fc-primary">
+                            <a href="/login"><u>INICIA SESIÓN</u></a>
+                            <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center" class="p-3 mt-4 fc-primary">
+                              <div class="text-left">
+                                <a>Depósito</a>
+                              </div>
+                              <div class="text-right">
+                                <a class="showInfo" (click)="showInfo()" matTooltip="Ver instrucciones"><u>Ver instrucciones</u></a>
+                              </div>
+                            </div>
+                        </mat-card-content>
+                      </mat-card>
+
+                      <!-- Form pujas -->
+
+                      <form class="gap-1 p-3 mt-3 bg-sky flx column" *ngIf="this.userService.isLoggedIn && property.deposit_valid && property?.auction_type_id==1" [formGroup]="bidForm" (ngSubmit)="onBidFormSubmit(bidForm.value)">
+
+                        <div fxLayout="col wrap">
+                          <mat-label>Representado</mat-label>
+                          <mat-select formControlName="representation_id" (selectionChange)="onRepresentationChange($event.value)" placeholder="Tipo de representación">
+                            <mat-option *ngFor="let representation of representations" [value]="representation.guid">{{ representation.alias }}</mat-option>
+                          </mat-select>
+                          <mat-error *ngIf="bidForm.get('representation_id').hasError('required')"> Este campo es obligatorio. </mat-error>
+                        </div>
+
+                        <div class="row">
+                          <div class="label">Mejor Puja</div>
+                          <div class="value">{{property.max_bid ?? 0 | currency : 'EUR' : 'symbol' : '1.0'}} </div>
+                        </div>
+
+                        <div class="row">
+                          <div class="label">Pujas</div>
+                          <div class="value">{{property.bids}} </div>
+                        </div>
+
+                        <!-- <div fxLayout="col wrap my-bid">
+                          <mat-label>Mi puja: </mat-label>
+                          <input matInput placeholder="Importe" type="number" min="1" formControlName="import" />
+                        </div> -->
+
+                        <div  fxLayout="my-bid" style="width: 100%;justify-content: space-between;align-items: center !important;background-color: transparent !important;    border-radius: 4px;border: 1px solid grey !important;border-radius: 5px;padding: 0 0.5rem;display: flex !important;">
+                          <mat-label style="font-weight: 300; color: grey;">Mi puja:</mat-label>
+                          <input matInput step="3" placeholder="Importe" [defaultValue]="500" type="number" min="500" formControlName="import" class="my-input" />
+                          <div class="value">€</div>
+                        </div>
+
+                       <!--  <div fxLayout="col wrap">
+                          <mat-label>Comprobande de depósito</mat-label>
+                          <input (change)="onFileChange($event)" formControlName="file" data-max-size="2048" type="file" accept=".png,.jpeg,.jpg,.pdf" />
+                        </div> -->
+
+                        <!-- <div fxLayout="row wrap my-bid" *ngIf="!property.deposit_valid" class="file-upload">
+                          <mat-label>Subir justificante de depósito:</mat-label>
+                          <input type="file" id="fileInput" class="file-input" />
+                        </div> -->
+
+                        <button mat-raised-button color="primary" (click)="onBidFormSubmit(bidForm.value)" type="button" class="btn-primary uppercase">Pujar</button>
+                        <p *ngIf="property.deposit === 0" class="fw-300 fc-primary">Este inmueble no requiere deposito</p>
+                      </form>
+
+
+                      <div
+                        *ngIf="this.userService.isLoggedIn && property.deposit_valid &&  (property?.auction_type_id==2 || property?.auction_type_id==3 || property?.auction_type_id==4)" class="gap-1 p-3 mt-3 bg-sky flx column"
+
+                        >
+
+                        <div class="row">
+                          <div class="label">Mejor Oferta</div>
+                          <div class="value">{{property.max_bid ?? 0 | currency : 'EUR' : 'symbol' : '1.0'}} </div>
+                        </div>
+
+                        <div  fxLayout="my-bid" style="width: 100%;justify-content: space-between;align-items: center !important;background-color: transparent !important;    border-radius: 4px;border: 1px solid grey !important;border-radius: 5px;padding: 0 0.5rem;display: flex !important;">
+                          <mat-label style="font-weight: 300; color: grey;">Tu Oferta:</mat-label>
+                          <input matInput step="3" placeholder="Importe" type="number" min="500" [(ngModel)]="import"    class="my-input" />
+                          <div class="value">€</div>
+                        </div>
+
+<!--                         <div fxLayout="col wrap">
+                          <mat-label>Representado</mat-label>
+                          <mat-select formControlName="representation_id" (selectionChange)="onRepresentationChange($event.value)" placeholder="Tipo de representación">
+                            <mat-option *ngFor="let representation of representations" [value]="representation.guid">{{ representation.alias }}</mat-option>
+                          </mat-select>
+                        </div> -->
+<!--
+                        <div fxLayout="col wrap">
+                          <mat-label>Comprobande de depósito</mat-label>
+                          <input (change)="onFileChange($event)" formControlName="file" data-max-size="2048" type="file" accept=".png,.jpeg,.jpg,.pdf" />
+                        </div> -->
+
+                        <button mat-raised-button color="primary" (click)="onSubmit()" type="button" class="btn-primary uppercase">Enviar oferta</button>
+                        <p *ngIf="property.deposit === 0" class="fw-300 fc-primary">Este inmueble no requiere deposito</p>
+                      </div>
+
+                      <form
+                        *ngIf="this.userService.isLoggedIn && !property.deposit_valid" class="gap-1 p-3 mt-3 bg-sky flx column"
+                        [formGroup]="depositForm"
+                        (ngSubmit)="onDepositFormSubmit(depositForm.value)">
+
+                        <!-- <div fxLayout="col wrap">
+                          <mat-label>Importe: </mat-label>
+                          <input matInput placeholder="Importe" type="number" min="1" formControlName="import" />
+                        </div>
+
+                        <div fxLayout="col wrap">
+                          <mat-label>Representado</mat-label>
+                          <mat-select formControlName="representation_id" (selectionChange)="onRepresentationChange($event.value)" placeholder="Tipo de representación">
+                            <mat-option *ngFor="let representation of representations" [value]="representation.guid">{{ representation.alias }}</mat-option>
+                          </mat-select>
+                        </div> -->
+
+                        <!-- <div fxLayout="col wrap">
+                          <mat-label>Comprobante de depósito</mat-label>
+                          <input (change)="onFileChange($event)" formControlName="file" data-max-size="2048" type="file" accept=".png,.jpeg,.jpg,.pdf" />
+                        </div> -->
+                        <div class="row">
+                          <div class="label">Mejor Puja</div>
+                          <div class="value">{{property.max_bid ?? 0 }} </div>
+                        </div>
+
+                        <div class="row">
+                          <div class="label">Pujas</div>
+                          <div class="value">{{property.bids}} </div>
+                        </div>
+
+                        <div fxLayout="row wrap my-bid" *ngIf="!property.deposit_valid" class="file-upload">
+                          <mat-label for="fileInput">Subir justificante de depósito:</mat-label>
+                          <input type="file" id="fileInput" (change)="onFileChange($event)" formControlName="file" data-max-size="2048" type="file" accept=".png,.jpeg,.jpg,.pdf" class="file-input" />
+                          <button mat-raised-button color="primary" (click)="fileInput.click()">Seleccionar archivo</button>
+                        </div>
+
+                        <button mat-raised-button color="primary" (click)="onDepositFormSubmit(depositForm.value)" type="button" class="btn-primary">Enviar comprobante</button>
+
+                        <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center" class="p-3 mt-1 fc-primary">
+                              <div class="text-left">
+                                <a>Depósito</a>
+                              </div>
+                              <div class="text-right">
+                                <a class="showInfo" (click)="showInfo()" matTooltip="Ver instrucciones"><u>Ver instrucciones</u></a>
+                              </div>
+                            </div>
+                      </form>
+
+                      <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-around center" class="p-3 mt-3 fc-primary ocultar-en-movil">
+                        <div >
+                          Inicio:
+                        </div>
+                        <div>
+                          Fin:
+                        </div>
+                      </div>
+
+                      <div fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center" class="fc-primary mt-3">
+
+                        <div fxLayout="row">
+                          <div><mat-icon>date_range</mat-icon></div>
+                          <span class="ml-1">Inicio: {{ property?.start_date }}</span>
+                        </div>
+                        <div fxLayout="row">
+                          <div><mat-icon>date_range</mat-icon></div>
+                          <span>Fin: {{ property?.end_date }}</span>
+                        </div>
+                      </div>
+
+                      <div class="p-3 mt-3 text-center">
+                        <!-- <p class="fs-8x fw-600 fc-primary uppercase" (click)="openDialog()" style="cursor: pointer;">Conoce el proceso de compra
+                          <img src="/assets/images/icons/arrow_right.svg"></p> -->
+                        <a class="fs-8x fw-600 fc-primary uppercase" routerLink="/como-comprar" style="cursor: pointer;">Conoce el proceso de compra
+                          <img src="/assets/images/icons/arrow_right.svg"></a>
+                        <div class="p-0 pt-2 fc-primary">
+                            <p class="fs-0-8x">Habla con nosotros</p>
+                            <p class="fw-700 fs-2x">{{ brand.phone }}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Contact form -->
+                    <div class="brd p-3">
+                      <!-- <h3 class="widget-title bg-primary">Reply to the listing</h3> -->
+                      <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onContactFormSubmit(contactForm.value)">
+                          <p class="fc-primary fw-400 fs-1x">Pregúntanos sobre este inmueble</p>
+                          <mat-form-field appearance="fill" class="w-100">
+                              <mat-label>Nombre</mat-label>
+                              <input matInput placeholder="Nombre" autocomplete="off" formControlName="firstname">
+                              <mat-error *ngIf="contactForm.controls.firstname.errors?.required">Nombre requerido</mat-error>
+                          </mat-form-field>
+
+                          <mat-form-field appearance="fill" class="w-100">
+                              <mat-label>Apellido</mat-label>
+                              <input matInput placeholder="Apellido" autocomplete="off" formControlName="lastname">
+                              <mat-error *ngIf="contactForm.controls.lastname.errors?.required">Apellido requerido</mat-error>
+                          </mat-form-field>
+
+                          <mat-form-field appearance="fill" class="w-100">
+                              <mat-label>E-mail*</mat-label>
+                              <input matInput placeholder="Email" autocomplete="off" formControlName="email">
+                              <mat-error *ngIf="contactForm.controls.email.errors?.required">Email requerido</mat-error>
+                              <mat-error *ngIf="contactForm.controls.email.hasError('invalidEmail')">Dirección de email invalida</mat-error>
+                          </mat-form-field>
+
+                          <mat-form-field appearance="fill" class="w-100">
+                              <mat-label>Télefono</mat-label>
+                              <input matInput placeholder="Télefono (Opcional)" autocomplete="off" formControlName="phone" type="number" inputmode="numeric">
+                              <!-- <mat-error *ngIf="contactForm.controls.phone.errors?.required">Télefono requerido</mat-error> -->
+                          </mat-form-field>
+
+                          <mat-form-field appearance="fill" class="w-100">
+                              <mat-label>Mensaje</mat-label>
+                              <textarea matInput placeholder="Mensaje (Opcional)" formControlName="message" rows="6"></textarea>
+                              <!-- <mat-error *ngIf="contactForm.controls.message.errors?.required">Message is required</mat-error> -->
+                          </mat-form-field>
+                          <section>
+                            <mat-checkbox formControlName="aceptaPrivacidad" required>
+                              He leído y acepto la <a href="/privacy-policy" target="_blank">Política de Privacidad.</a>
+                            </mat-checkbox>
+                            <mat-error style="background: white !important;" *ngIf="contactForm.controls.aceptaPrivacidad.errors?.required">Debes aceptar la Política de Privacidad.</mat-error>
+                          </section>
+                          <section class="text-justify">
+                            Le informamos que el responsable de los datos personales que facilite a través de este formulario será {{ brand.legalName }} .
+                            Sus datos serán tratados para resolver sus consultas, tramitar su registro en nuestro sitio web, facilitarle la información, tramitar
+                            los servicios solicitados, o para remitirle información que pueda resultar de su interés y no serán comunicados a terceros salvo por
+                            obligación legal. Podrá ejercer sus derechos a través de la siguiente dirección: {{ brand.privacyEmail }}. Puede consultar más
+                            información en la <a href="/privacy-policy" target="_blank">Política de Privacidad.</a>
+                          </section>
+                          <div class="text-center">
+                              <button mat-raised-button color="primary" type="submit">Enviar</button>
+                          </div>
+                      </form>
+                  </div>
+                </mat-card>
+                </ng-scrollbar>
+            </mat-sidenav>
+
+            <!------------------------------------------------ Main principal -------------------------------------------------->
+            <mat-sidenav-content ngClass.gt-sm="distance">
+                <!-- Card carrusel -->
+                <mat-card class="p-3 mt-3">
+                    <div class="main-carousel mb-3">
+                        <div *ngIf="property" class="control-icons">
+                            <a *ngIf="property?.catastro_url"
+                               mat-button
+                               class="catastro-link"
+                               [href]="property.catastro_url"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               matTooltip="Consultar en el Catastro">
+                                <img src="assets/catastro.jpg" alt="Catastro" class="catastro-icon">
+                            </a>
+
+                            <button mat-button [disabled]="onFavorites()" (click)="addToFavorites()" matTooltip="Añadir a favoritos">
+                                <mat-icon class="m-0">favorite_border</mat-icon>
+                            </button>
+
+                            <button mat-button (click)="shareList = !shareList" matTooltip="Compartir">
+                                <!-- <mat-icon class="m-0">share</mat-icon> -->
+                                <img src="assets/share.png" alt="" style="width: 18px; position: relative;">
+                            </button>
+                            <div class="share-list" *ngIf="shareList">
+                              <h4>Compartir el anuncio</h4>
+                              <share-buttons theme="modern-dark"
+                                [include]="['email', 'whatsapp', 'twitter','facebook']"
+                                [showIcon]="true"
+                                [showText]="true"
+                                [url]="'/inversiones/'+property.link_rewrite"
+                                [description]="property?.title"
+                                class="pt-2">
+                              </share-buttons>
+
+                              <br>
+
+                              <mat-label style="font-weight: 400; color: #333;">Copiar URL</mat-label>
+                              <div fxLayout="col wrap">
+                                <input matInput type="text" [value]="'/inversiones/'+property.link_rewrite" readonly="" style="float: left; width: 80%;">
+                                <div class="value" style="float: rigth; width: 20%;">
+                                  <button class="btn-share" (click)="copyUrl('/inversiones/'+property.link_rewrite)">
+                                    Copiar
+                                  </button>
+                                </div>
+                                <div style="clear: both;"></div>
+                              </div>
+                            </div>
+                            <!-- Comparador
+                            <button mat-button [disabled]="onCompare()" (click)="addToCompare()" matTooltip="Add To Compare">
+                                <mat-icon class="m-0">compare_arrows</mat-icon>
+                            </button> -->
+                        </div>
+                        <div id="main-carousel" class="swiper-container" [swiper]="config" (indexChange)="onIndexChange($event)">
+                            <div class="swiper-wrapper">
+                                <div *ngFor="let image of property?.images" class="swiper-slide">
+
+                                    <div class="mainCover h100" [ngStyle]="{'background-image': 'url(' + image.path + ')'}"></div>
+                                    <img [attr.data-src]="image.path" class="swiper-lazy" style="display: none;">
+                                    <div class="swiper-lazy-preloader"></div>
+                                </div>
+                            </div>
+                            <button mat-mini-fab color="primary" class="swiper-button-prev swipe-arrow"><mat-icon>keyboard_arrow_left</mat-icon></button>
+                            <button mat-mini-fab color="primary" class="swiper-button-next swipe-arrow"><mat-icon>keyboard_arrow_right</mat-icon></button>
+                        </div>
+                    </div>
+                    <!-- Miniaturas -->
+                    <div class="small-carousel">
+                        <div id="small-carousel" class="swiper-container" [swiper]="config2">
+                            <div class="swiper-wrapper">
+                                <div *ngFor="let image of property?.images; let i=index;" class="swiper-slide" [ngClass]="'thumb-'+i" [class.active-thumb]="i == 0">
+                                    <div class="mainCover" [ngStyle]="{'background-image': 'url(' + image.path + ')'}" (click)="selectImage(i)"></div>
+                                    <img [attr.data-src]="image.path" class="swiper-lazy mw-100" (click)="selectImage(i)">
+                                    <div class="swiper-lazy-preloader"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-card>
+                <!-- Fin card carrousel -->
+
+                <!-- Card Descipción -->
+                <mat-card fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center" class="pl-4 pt-3 pr-3 pb-3 mt-4 fc-primary">
+                  <div>
+                    <h3 class="fw-700 fs-1x">Descripción</h3>
+                    <div [innerHTML]="transform(property?.description)"></div>
+                  </div>
+                  <!-- <div class="text-center">
+                    <mat-icon class="mat-icon-sm" color="primary">check</mat-icon>
+                    <p>10 m</p>
+                    <mat-icon class="mat-icon-sm" color="primary">check</mat-icon>
+                    <p>{{property?.bedrooms}} Dormitorios</p>
+                    <mat-icon class="mat-icon-sm" color="accent">check</mat-icon>
+                    <p>{{property?.bathrooms}} Baños</p>
+                  </div> -->
+                </mat-card>
+
+                <!-- Card Especificaciones técnicas -->
+                <mat-card class="p-3 mt-3 fc-primary">
+                  <h3 class="fw-700 fs-1x">Especificaciones técnicas</h3>
+                  <mat-card-content class="p-0 pt-2" [innerHTML]="transform(property?.technical_specifications)"></mat-card-content>
+                  <div *ngIf="!this.userService.isLoggedIn">Para consultar el documento debes <a href="/login?redirect={{this.route.snapshot.url}}">iniciar sesión</a></div>
+                  <div *ngIf="this.userService.isLoggedIn">
+                    <span *ngIf="property?.technical_archive?.path">
+                      Consulta el documento completo en <a href="/documents/{{property?.technical_archive.path}}" target="_blank">Especificaciones técnicas</a>
+                    </span>
+                    <span *ngIf="property?.technical_archive_two?.path">
+                      Consulta el documento completo en <a href="/documents/{{property?.technical_archive_two.path}}" target="_blank">Especificaciones técnicas </a>
+                    </span>
+                  </div>
+                </mat-card>
+
+                <!-- Card Documentación -->
+                <mat-card class="p-3 mt-3 fc-primary">
+                  <h3 class="fw-700 fs-1x">Documentación</h3>
+                  <mat-card-content class="p-0 pt-2" [innerHTML]="transform(property?.land_registry)"></mat-card-content>
+                  <div *ngIf="!this.userService.isLoggedIn">Para consultar el documento debes <a href="/login?redirect={{this.route.snapshot.url}}">iniciar sesión</a></div>
+                  <div *ngIf="this.userService.isLoggedIn">
+                    <span *ngIf="property?.land_registry_archive?.path">
+                      Consulta el documento completo <a href="/documents/{{property?.land_registry_archive.path}}" target="_blank">Documentación</a>
+                    </span>
+                    <span *ngIf="property?.land_registry_archive_two?.path">
+                      Consulta el documento completo <a href="/documents/{{property?.land_registry_archive_two.path}}" target="_blank">Documentación</a>
+                    </span>
+                  </div>
+                </mat-card>
+
+                <!-- Card condiciones particulares -->
+                <mat-card class="p-3 mt-3 fc-primary">
+                  <h3 class="fw-700 fs-1x">Condiciones particulares</h3>
+                  <mat-card-content class="pt-2" style="padding-left: 0 !important;">
+                    <div [innerHTML]="property.conditions">
+
+                    </div>
+                    <!-- <ol>
+                      <li>Valoración: {{ property?.appraisal_value | currency : 'EUR' : 'symbol' : '1.2-2' }}</li>
+                      <li>Precio mínimo: {{ property?.start_price | currency : 'EUR' : 'symbol' : '1.2-2' }}</li>
+                      <li>Honorarios entidad especializada: 3% del valor de compra + IVA</li>
+                    </ol> -->
+                  </mat-card-content>
+
+                  <div *ngIf="!this.userService.isLoggedIn">Para consultar el documento debes <a href="/login?redirect={{this.route.snapshot.url}}">iniciar sesión</a></div>
+                  <div *ngIf="this.userService.isLoggedIn">
+                    <span *ngIf="property?.conditions_archive?.path">
+                      Consulta el documento completo <a href="/documents/{{property?.conditions_archive.path}}" target="_blank">Condiciones particulares</a>
+                    </span>
+                    <span *ngIf="property?.conditions_archive_two?.path">
+                      Consulta el documento completo <a href="/documents/{{property?.conditions_archive_two.path}}" target="_blank">Condiciones particulares</a>
+                    </span>
+                  </div>
+
+
+                </mat-card>
+
+                <!-- Mapa localizacion -->
+                <ng-container *ngIf="mapAvailable">
+                  <div #mapHost>
+                    <mat-card class="p-3 mt-3">
+                      <h3 class="fw-700 fs-1x">Mapa</h3>
+                        <mat-card-content class="p-0 pt-2">
+                            <div class="map-placeholder" *ngIf="!viewMap" style="display:flex;justify-content:center;padding:48px 0;background:linear-gradient(180deg,#eef3f8 0%,#d9e4ef 100%);color: var(--brand-primary, #1d2532);">
+                              <p style="margin:0;font-weight:500;">{{ mapLoading ? 'Cargando mapa...' : 'Mapa de ubicación' }}</p>
+                            </div>
+                            <google-map *ngIf="viewMap" [center]="{ lat: lat, lng: lng }" [zoom]="zoom" [options]="mapOptions" height="350px" width="100%">
+                                <map-marker [options]="markerOptions" [position]="{ lat: lat, lng: lng }"></map-marker>
+                            </google-map>
+                        </mat-card-content>
+                    </mat-card>
+                  </div>
+                </ng-container>
+
+                <!-- Debug -->
+                <!-- <div>
+                 {{property|json}}
+                </div> -->
+
+                <br>
+
+                <!-- Expansion panels -->
+                <!-- <mat-card class="p-3 mt-3">
+                    <mat-card-header class="pt-0" fxLayoutAlign="center center">
+                        <mat-card-title class="uppercase">Plans</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content class="p-0 pt-2">
+                        <mat-accordion>
+                            <mat-expansion-panel *ngFor="let plan of property?.plans; let i = index;" [expanded]="i === 0">
+                                <mat-expansion-panel-header>
+                                    <mat-panel-title fxLayout="row" fxLayoutAlign="space-between">
+                                        <div class="fw-500">{{plan.name}}</div>
+                                        <div fxShow="false" fxShow.gt-xs="true" class="text-muted">
+                                            <span>Area: <span class="fw-500">{{plan.area.value}} {{plan.area.unit}}</span></span>
+                                            <span class="mx-3">Rooms: <span class="fw-500">{{plan.rooms}}</span></span>
+                                            <span>Baths: <span class="fw-500">{{plan.baths}}</span></span>
+                                        </div>
+                                    </mat-panel-title>
+                                </mat-expansion-panel-header>
+                                <img [src]="plan.image" [alt]="plan.name" class="mw-100">
+                                <p>{{plan.desc}}</p>
+                            </mat-expansion-panel>
+                        </mat-accordion>
+                    </mat-card-content>
+                </mat-card> -->
+            </mat-sidenav-content>
+        </mat-sidenav-container>
+    </div>
+</div>
+
+<!-- Propiedades relacionadas -->
+<div class="section mt-3">
+    <div class="px-3">
+        <div class="theme-container">
+            <h1 class="section-title">Otras propiedades</h1>
+            <app-properties-carousel [properties]="relatedProperties"></app-properties-carousel>
+        </div>
+    </div>
+</div>
+
+<!-- {{property|json}} -->
+<!-- <div>
+  <p>Id: {{property.id}}</p>
+  <p>Appraisal value: {{property.appraisal_value}}</p>
+  <p>Start_date: {{property.start_date}}</p>
+  <p>End_date: {{property.end_date}}</p>
+  <p>Auction_type_id: {{property.auction_type_id}}</p>
+  <p>Auction_status_id: {{property.auction_status_id}}</p>
+  <p>Appraisal_value: {{property.appraisal_value}}</p>
+</div> -->
+<!-- <app-get-in-touch></app-get-in-touch> -->
