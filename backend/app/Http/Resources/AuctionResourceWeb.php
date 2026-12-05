@@ -27,15 +27,7 @@ class AuctionResourceWeb extends JsonResource
         );
 
         $imagesArray = $images->toArray($request);
-        if (empty($imagesArray) && $active && $active->street_view_url) {
-            $imagesArray = [[
-                'id' => 0,
-                'name' => 'street_view',
-                'path' => $active->street_view_url,
-                'path_pdf' => null,
-                'street_view' => true,
-            ]];
-        }
+        $imagesArray = $this->applyImageFallbackOrder($imagesArray, $active);
 
         // En listados web solo devolvemos la imagen principal. En detalle o uso interno (toArray(null)) todas.
         $isWebListRequest = $request && !$request->route('guid');
@@ -56,6 +48,8 @@ class AuctionResourceWeb extends JsonResource
                 'street_view_url' => $active->street_view_url ?? null,
                 'street_view_status' => $active->street_view_status ?? null,
                 'catastro_url' => $active->catastro_url ?? null,
+                'catastro_foto_url' => $active->catastro_foto_url ?? null,
+                'catastro_foto_status' => $active->catastro_foto_status ?? null,
                 'cadastral_reference' => $active->cadastral_reference ?? null,
                 'technical_archive' => (new ArchiveResource($this->whenLoaded('technicalArchive'))),
                 'description_archive' => (new ArchiveResource($this->whenLoaded('descriptionArchive'))),
@@ -63,5 +57,90 @@ class AuctionResourceWeb extends JsonResource
                 'conditions_archive' => (new ArchiveResource($this->whenLoaded('conditionsArchive'))),
             ],
         );
+    }
+
+    /**
+     * Orden de imágenes:
+     * 1) fotos propias del activo
+     * 2) foto fachada Catastro
+     * 3) Street View
+     *
+     * Si la galería solo tiene Street View generado, Catastro puede adelantarlo.
+     */
+    private function applyImageFallbackOrder(array $imagesArray, ?Active $active): array
+    {
+        if (!$active) {
+            return $imagesArray;
+        }
+
+        $own = [];
+        $streetViewFromGallery = [];
+
+        foreach ($imagesArray as $image) {
+            if ($this->isStreetViewImage($image)) {
+                $streetViewFromGallery[] = $image;
+                continue;
+            }
+            if ($this->isCatastroFotoImage($image)) {
+                // Prefer the persisted URL field if present; skip duplicate gallery entry.
+                continue;
+            }
+            $own[] = $image;
+        }
+
+        if (!empty($own)) {
+            return array_values($own);
+        }
+
+        $fallback = [];
+
+        if (!empty($active->catastro_foto_url)) {
+            $fallback[] = [
+                'id' => 0,
+                'name' => 'catastro_fachada',
+                'path' => $active->catastro_foto_url,
+                'path_pdf' => null,
+                'catastro_foto' => true,
+            ];
+        }
+
+        if (!empty($active->street_view_url)) {
+            $fallback[] = [
+                'id' => 0,
+                'name' => 'street_view',
+                'path' => $active->street_view_url,
+                'path_pdf' => null,
+                'street_view' => true,
+            ];
+        } elseif (!empty($streetViewFromGallery)) {
+            $fallback = array_merge($fallback, $streetViewFromGallery);
+        }
+
+        return !empty($fallback) ? array_values($fallback) : array_values($imagesArray);
+    }
+
+    private function isStreetViewImage(array $image): bool
+    {
+        if (!empty($image['street_view'])) {
+            return true;
+        }
+
+        $haystack = strtolower(trim(($image['name'] ?? '') . ' ' . ($image['path'] ?? '')));
+
+        return str_contains($haystack, 'street-view')
+            || str_contains($haystack, 'street_view')
+            || str_contains($haystack, 'maps.googleapis.com/maps/api/streetview');
+    }
+
+    private function isCatastroFotoImage(array $image): bool
+    {
+        if (!empty($image['catastro_foto'])) {
+            return true;
+        }
+
+        $haystack = strtolower(trim(($image['name'] ?? '') . ' ' . ($image['path'] ?? '')));
+
+        return str_contains($haystack, 'catastro-fachada')
+            || str_contains($haystack, 'catastro_fachada');
     }
 }

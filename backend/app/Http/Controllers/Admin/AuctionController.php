@@ -681,20 +681,23 @@ class AuctionController extends ApiController
             });
 
         $validator2 = Validator::make($request->all(), [
-            'description_document' => 'nullable|mimes:pdf',
-            'technical_document' => 'nullable|mimes:pdf',
-            'land_registry_document' => 'nullable|mimes:pdf',
-            'conditions_document' => 'nullable|mimes:pdf',
-            'description_document_two' => 'nullable|mimes:pdf',
-            'technical_document_two' => 'nullable|mimes:pdf',
-            'land_registry_document_two' => 'nullable|mimes:pdf',
-            'conditions_document_two' => 'nullable|mimes:pdf',
+            'description_document' => 'nullable|mimes:pdf,doc,docx',
+            'technical_document' => 'nullable|mimes:pdf,doc,docx',
+            'land_registry_document' => 'nullable|mimes:pdf,doc,docx',
+            'conditions_document' => 'nullable|mimes:pdf,doc,docx',
+            'description_document_two' => 'nullable|mimes:pdf,doc,docx',
+            'technical_document_two' => 'nullable|mimes:pdf,doc,docx',
+            'land_registry_document_two' => 'nullable|mimes:pdf,doc,docx',
+            'conditions_document_two' => 'nullable|mimes:pdf,doc,docx',
         ]);
 
         if ($validator->fails() || $validator2->fails())
         {
             $this->code = ResponseAlias::HTTP_UNAUTHORIZED;
-            $this->messages[] = array_merge($validator->errors()->messages());
+            $this->messages[] = array_merge(
+                $validator->errors()->messages(),
+                $validator2->errors()->messages()
+            );
         }
         else
         {

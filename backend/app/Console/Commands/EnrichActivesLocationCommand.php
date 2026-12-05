@@ -94,10 +94,14 @@ class EnrichActivesLocationCommand extends Command
 
     private function isAlreadyEnriched(Active $active): bool
     {
+        $hasCatastroFoto = !\Illuminate\Support\Facades\Schema::hasColumn('actives', 'catastro_foto_status')
+            || in_array($active->catastro_foto_status, ['ok', 'unavailable', 'missing_rc'], true);
+
         return $active->street_view_status === 'ok'
             && $active->street_view_url
             && !str_contains($active->street_view_url, 'maps.googleapis.com')
-            && $active->catastro_url;
+            && $active->catastro_url
+            && $hasCatastroFoto;
     }
 
     private function applyMissingEnrichmentFilter($query): void
@@ -107,6 +111,11 @@ class EnrichActivesLocationCommand extends Command
                 ->orWhere('street_view_url', 'like', '%maps.googleapis.com%')
                 ->orWhereNull('catastro_url')
                 ->orWhereNull('cadastral_reference');
+
+            if (\Illuminate\Support\Facades\Schema::hasColumn('actives', 'catastro_foto_status')) {
+                $q->orWhereNull('catastro_foto_status')
+                    ->orWhereNull('catastro_foto_url');
+            }
         })->where(function ($q) {
             $q->whereNull('street_view_status')
                 ->orWhere('street_view_status', '!=', 'error');
