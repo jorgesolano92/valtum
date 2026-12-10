@@ -680,15 +680,16 @@ class AuctionController extends ApiController
                 }
             });
 
+        // Prefer extension over strict MIME: Word/PDF browsers often send octet-stream/zip.
         $validator2 = Validator::make($request->all(), [
-            'description_document' => 'nullable|mimes:pdf,doc,docx',
-            'technical_document' => 'nullable|mimes:pdf,doc,docx',
-            'land_registry_document' => 'nullable|mimes:pdf,doc,docx',
-            'conditions_document' => 'nullable|mimes:pdf,doc,docx',
-            'description_document_two' => 'nullable|mimes:pdf,doc,docx',
-            'technical_document_two' => 'nullable|mimes:pdf,doc,docx',
-            'land_registry_document_two' => 'nullable|mimes:pdf,doc,docx',
-            'conditions_document_two' => 'nullable|mimes:pdf,doc,docx',
+            'description_document' => 'nullable|file|max:10240',
+            'technical_document' => 'nullable|file|max:10240',
+            'land_registry_document' => 'nullable|file|max:10240',
+            'conditions_document' => 'nullable|file|max:10240',
+            'description_document_two' => 'nullable|file|max:10240',
+            'technical_document_two' => 'nullable|file|max:10240',
+            'land_registry_document_two' => 'nullable|file|max:10240',
+            'conditions_document_two' => 'nullable|file|max:10240',
         ]);
 
         if ($validator->fails() || $validator2->fails())
