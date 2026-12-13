@@ -30,6 +30,8 @@ return [
 
     'cif' => env('BRAND_CIF', 'B88524988'),
 
+    'registry_mercantil' => env('BRAND_REGISTRY_MERCANTIL', ''),
+
     'tagline' => env('BRAND_TAGLINE', 'Plataforma de oportunidades inmobiliarias'),
 
     // Ej: Oportunalia_academy / Valtum Activos_academy

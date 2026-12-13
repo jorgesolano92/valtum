@@ -89,24 +89,25 @@
             </td>
           </tr>
 
-          <!-- Social Media Links (3 columns) -->
+          <!-- Social / web (solo si hay URL de marca; no enlazar perfiles de otra marca) -->
           <tr>
             <td style="padding: 30px 40px 20px 40px; background-color: #ffffff;" class="mobile-padding">
               <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
                 <tr>
-                  <!-- LinkedIn -->
+                  @if (config('brand.social.linkedin'))
                   <td width="33.33%" align="center" valign="middle" class="mobile-stack" style="padding: 0 10px;">
                     <a href="{{ $social_linkedin ?? config('brand.social.linkedin') }}" target="_blank" style="text-decoration: none; display: block;">
                       <img src="{{ url('/email_assets/linkedin.jpg') }}" alt="LinkedIn" width="200" style="display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto; border: 0; outline: none; text-decoration: none;" class="mobile-img" />
                     </a>
                   </td>
-                  <!-- Instagram -->
+                  @endif
+                  @if (config('brand.social.instagram'))
                   <td width="33.33%" align="center" valign="middle" class="mobile-stack" style="padding: 0 10px;">
                     <a href="{{ $social_instagram ?? config('brand.social.instagram') }}" target="_blank" style="text-decoration: none; display: block;">
                       <img src="{{ url('/email_assets/instagram.jpg') }}" alt="Instagram" width="200" style="display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto; border: 0; outline: none; text-decoration: none;" class="mobile-img" />
                     </a>
                   </td>
-                  <!-- Web -->
+                  @endif
                   <td width="33.33%" align="center" valign="middle" class="mobile-stack" style="padding: 0 10px;">
                     <a href="{{ $social_web ?? brand_url('/') }}" target="_blank" style="text-decoration: none; display: block;">
                       <img src="{{ url('/email_assets/web.jpg') }}" alt="Web" width="200" style="display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto; border: 0; outline: none; text-decoration: none;" class="mobile-img" />
@@ -120,13 +121,15 @@
           <!-- Disclaimer -->
           <tr>
             <td style="padding: 0px 40px 40px 40px; background-color: #ffffff;" class="mobile-padding">
-              <p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.5; color: #888888; text-align: center; font-style: italic;">
+              <p style="margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.5; color: #888888; text-align: center;">
+                {{ __('emails.layout.legalLine') }}
+              </p>
+              <p style="margin: 12px 0 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.5; color: #888888; text-align: center; font-style: italic;">
                 {{ $legal_text ?? __('emails.layout.disclaimerWelcome') }}
               </p>
               <p style="margin: 15px 0 0 0; font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.5; color: #888888; text-align: center;">
-                {{-- Si ya no deseas recibir estas notificaciones, puedes desactivarlas en tu perfil. --}}
                 Si no desea recibir comunicaciones comerciales, puede desactivarlas en su <a href="{{ brand_url('account/notifications') }}">perfil</a>,
-                darse de baja <a href="{{ brand_url('user/notifications/unsubscribe/' . ($user->id ?? '')) }}">AQUÍ</a> o ejerciendo su derecho de oposición mediante comunicación a nuestro correo electrónico 
+                darse de baja <a href="{{ brand_url('user/notifications/unsubscribe/' . ($user->id ?? '')) }}">AQUÍ</a> o ejerciendo su derecho de oposición mediante comunicación a nuestro correo electrónico
                 <a href="mailto:{{ brand_email('privacy') }}"><span>{{ brand_email('privacy') }}</span></a>.
               </p>
             </td>

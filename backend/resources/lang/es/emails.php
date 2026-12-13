@@ -67,6 +67,13 @@ return [
                             Es para uso exclusivo del destinatario/s, tiene carácter confidencial, y su utilización y divulgación está estrictamente prohibida.
                             Si ha recibido este correo sin ser el destinatario de este, le rogamos proceda a su inmediata eliminación, sin mantener copia ninguna del
                             mismo y, en su caso, de los archivos adjuntos al mensaje.',
+        'legalLine' => trim(
+            $brandLegal
+            . (config('brand.cif') ? ', CIF ' . config('brand.cif') : '')
+            . (config('brand.registry_mercantil') ? '. Registro Mercantil: ' . config('brand.registry_mercantil') : '')
+            . (config('brand.address') ? '. ' . config('brand.address') : '')
+            . '.'
+        ),
         'textPhone' =>'Teléfono de información: ',
         'web'=> $brandUrl,
     ],
