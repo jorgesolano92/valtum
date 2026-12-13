@@ -186,6 +186,7 @@ class NotificationController extends ApiController
             case 'auctions':
                 Notification::whereIn('type_id', [
                         Notification::BID,
+                        Notification::OFFER,
                         Notification::AUCTION_END_WIN,
                         Notification::AUCTION_END,
                     ])

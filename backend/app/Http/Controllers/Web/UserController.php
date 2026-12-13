@@ -595,11 +595,15 @@ class UserController extends ApiController
             ->join("provinces", "actives.province_id", "=", "provinces.id")
             ->join("bids", "auctions.id", "=", "bids.auction_id")
             ->where("bids.user_id","=",Auth::id())
-            ->where(function ($query) {
+            ->groupBy("auctions.id");
+
+        if (!$this->userIsAcademyStudent()) {
+            $auctionQuery->where(function ($query) {
                 $query->where('actives.requires_academy_access', '=', false)
                       ->orWhereNull('actives.requires_academy_access');
-            })
-            ->groupBy("auctions.id");
+            });
+        }
+
         $auctionQuery->when($request->has('search'), function (Builder $builder) use ($request) {
             $builder->where('province', 'LIKE', '%' . $request->input('search') . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->input('search') . '%');
@@ -641,11 +645,15 @@ class UserController extends ApiController
             ->leftJoin("bids", "auctions.id", "=", "bids.auction_id")
             ->join("favorites", "auctions.id", "=", "favorites.auction_id")
             ->where("favorites.user_id","=",Auth::id())
-            ->where(function ($query) {
+            ->groupBy("auctions.id");
+
+        if (!$this->userIsAcademyStudent()) {
+            $auctionQuery->where(function ($query) {
                 $query->where('actives.requires_academy_access', '=', false)
                       ->orWhereNull('actives.requires_academy_access');
-            })
-            ->groupBy("auctions.id");
+            });
+        }
+
         $auctionQuery->when($request->has('search'), function (Builder $builder) use ($request) {
             $builder->where('province', 'LIKE', '%' . $request->input('search') . '%')
                 ->orWhere('title', 'LIKE', '%' . $request->input('search') . '%');
@@ -820,5 +828,31 @@ class UserController extends ApiController
         Mail::to(brand_email('contact'))
         // Mail::to('jorgesolano92@gmail.com')
             ->send(new Contact($data));
+    }
+
+    private function userIsAcademyStudent($user = null): bool
+    {
+        $user = $user ?: Auth::user();
+        if (!$user) {
+            return false;
+        }
+
+        $userId = $user->id ?? null;
+        $userEmail = $user->email ?? null;
+        if (!$userId && !$userEmail) {
+            return false;
+        }
+
+        return DB::table('academy_students')
+            ->where(function ($query) use ($userId, $userEmail) {
+                if ($userId) {
+                    $query->where('user_id', $userId);
+                }
+                if ($userEmail) {
+                    $query->orWhere(DB::raw('LOWER(email)'), '=', strtolower(trim($userEmail)));
+                }
+            })
+            ->whereNull('deleted_at')
+            ->exists();
     }
 }

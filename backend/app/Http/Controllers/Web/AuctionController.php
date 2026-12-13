@@ -71,6 +71,8 @@ class AuctionController extends ApiController
     public function listAll(Request $request)
 
     {
+        $this->authenticateFromBearer($request);
+
 
         Schema::table('actives', function (Blueprint $table) {
 
@@ -316,11 +318,6 @@ class AuctionController extends ApiController
 
 
 
-        // Filtrar: en vistas públicas NO mostrar auctions con requires_academy_access = true
-        $auctionQuery->where(function ($query) {
-            $query->where('actives.requires_academy_access', '=', false)
-                  ->orWhereNull('actives.requires_academy_access');
-        });
 
          $auctionQuery->when($request->input('featured', null), function (Builder $builder) use ($request) {
 
@@ -420,32 +417,11 @@ class AuctionController extends ApiController
 
         });
 
-        // Filtrar auctions que requieren curso de academia
-        // Solo mostrar auctions que no requieren curso, o que requieren un curso para el cual el usuario está registrado en la academia
-        if (Auth::check()) {
-            $userEmail = Auth::user()->email;
-            // Verificar si el usuario está registrado en la academia (existe como AcademyStudent)
-            $isRegisteredInAcademy = DB::table('academy_students')
-                ->where('email', $userEmail)
-                ->exists();
-            
-            if ($isRegisteredInAcademy) {
-                // Usuario registrado en academia: puede ver todos los auctions (con o sin requerimiento de academia)
-                // No necesitamos filtrar nada
-            } else {
-                // Usuario no registrado en academia: solo mostrar auctions sin requerimiento de academia
-                $auctionQuery->where(function ($query) {
-                    $query->where('actives.requires_academy_access', '=', false)
-                          ->orWhereNull('actives.requires_academy_access');
-                });
-            }
-        } else {
-            // Usuario no autenticado: solo mostrar auctions sin requerimiento de academia
-            $auctionQuery->where(function ($query) {
-                $query->where('actives.requires_academy_access', '=', false)
-                      ->orWhereNull('actives.requires_academy_access');
-            });
-        }
+        // Filtrar inversiones solo visibles para Academy
+
+        $this->applyAcademyVisibilityFilter($auctionQuery);
+
+
 
         $auctions = $auctionQuery->get();
 
@@ -624,33 +600,8 @@ class AuctionController extends ApiController
     public function detail(Request $request, $guid)
 
     {
-        // Procesar token JWT si está presente en el header (para rutas sin middleware userRequired)
-        try {
-            $token = null;
-            
-            if ($request->hasHeader('Authorization') || $request->hasHeader('authorization')) {
-                $authHeader = $request->header('Authorization') ?? $request->header('authorization');
-                
-                // Si viene con "Bearer", extraer solo el token
-                if (preg_match('/Bearer\s+(.*)$/i', $authHeader, $matches)) {
-                    $token = $matches[1];
-                } else {
-                    // Si no tiene "Bearer", el header completo es el token
-                    $token = trim($authHeader);
-                }
-            }
-            
-            // Si hay token, autenticar al usuario
-            if ($token) {
-                $user = JWTAuth::setToken($token)->authenticate();
-                if ($user) {
-                    auth()->setUser($user);
-                }
-            }
-        } catch (\Exception $e) {
-            // Si falla la autenticación, continuar sin usuario autenticado
-            // Esto permite que la ruta sea accesible sin autenticación
-        }
+        $this->authenticateFromBearer($request);
+
 
         Schema::table('actives', function (Blueprint $table) {
 
@@ -813,46 +764,14 @@ class AuctionController extends ApiController
 
         }
 
-        // Verificar acceso al auction si requiere estar registrado en la academia
+        // Verificar acceso si el activo es solo Academy
         $this_auction = Auction::with('activo')->where('link_rewrite', $guid)->first();
-        
-        if ($this_auction && $this_auction->activo) {
-            // El auction requiere estar registrado en la academia
-            // Usar el token de autenticación de Oportunalia (no el de la academia)
-            if (Auth::check()) {
-                // Usuario no autenticado: denegar acceso
-                // $this->code = ResponseAlias::HTTP_FORBIDDEN;
-                // $this->messages[] = 'Esta subasta requiere estar registrado en la academia. Por favor, inicia sesión y regístrate en la academia.';
-                // return $this->sendResponse();
-            }
-            
-            // Verificar si el usuario autenticado en Oportunalia está registrado en la academia
-            // Usar el user_id o email del usuario autenticado en Oportunalia (viene del token JWT de Oportunalia)
-            $userId = Auth::id();
-            $user = Auth::user();
-            $userEmail = $user ? $user->email : null;
-            
-            if (!$userId || !$userEmail) {
-                // $this->code = ResponseAlias::HTTP_FORBIDDEN;
-                // $this->messages[] = 'Esta subasta requiere estar registrado en la academia. Por favor, regístrate en la academia para acceder.';
-                // return $this->sendResponse();
-            }
-            
-            // Buscar en academy_students por user_id o email (case-insensitive)
-            // El usuario debe tener un registro en academy_students vinculado a su cuenta de Oportunalia
-            $isRegisteredInAcademy = DB::table('academy_students')
-                ->where(function($query) use ($userId, $userEmail) {
-                    $query->where('user_id', $userId)
-                          ->orWhere(DB::raw('LOWER(email)'), '=', strtolower(trim($userEmail)));
-                })
-                ->whereNull('deleted_at') // Excluir registros eliminados (soft deletes)
-                ->exists();
-            
-            if (!$isRegisteredInAcademy) {
-                // Usuario no registrado en academia: denegar acceso
-                // $this->code = ResponseAlias::HTTP_FORBIDDEN;
-                // $this->messages[] = 'Esta subasta requiere estar registrado en la academia. Por favor, regístrate en la academia para acceder.';
-                // return $this->sendResponse();
+
+        if ($this_auction && $this_auction->activo && $this_auction->activo->requires_academy_access) {
+            if (!$this->userIsAcademyStudent()) {
+                $this->code = ResponseAlias::HTTP_FORBIDDEN;
+                $this->messages[] = 'Esta inversión solo es visible para usuarios registrados en la Academy.';
+                return $this->sendResponse();
             }
         }
 
@@ -1383,6 +1302,8 @@ class AuctionController extends ApiController
     public function listLast(Request $request)
 
     {
+        $this->authenticateFromBearer($request);
+
 
         Schema::table('actives', function (Blueprint $table) {
 
@@ -1462,10 +1383,6 @@ class AuctionController extends ApiController
 
             ->whereBetween('auctions.end_date',[Carbon::now(),Carbon::now()->addDays(2)])
 
-            ->where(function ($query) {
-                $query->where('actives.requires_academy_access', '=', false)
-                      ->orWhereNull('actives.requires_academy_access');
-            })
 
             ->groupBy("auctions.id");
 
@@ -1539,10 +1456,6 @@ class AuctionController extends ApiController
 
             ->whereBetween('auctions.end_date',[Carbon::now(),Carbon::now()->addDays(7)])  //11/04/2023  18/04/2023
 
-            ->where(function ($query) {
-                $query->where('actives.requires_academy_access', '=', false)
-                      ->orWhereNull('actives.requires_academy_access');
-            })
 
             ->groupBy("auctions.id");
 
@@ -1585,12 +1498,10 @@ class AuctionController extends ApiController
             ->join("provinces", "actives.province_id", "=", "provinces.id")
             ->where("auctions.auction_status_id", "=", 1)
             ->where("auctions.end_date", ">", Carbon::now())
-            ->where(function ($query) {
-                $query->where('actives.requires_academy_access', '=', false)
-                      ->orWhereNull('actives.requires_academy_access');
-            })
             ->groupBy("auctions.id")
             ->orderBy("auctions.end_date", "asc");
+
+            $this->applyAcademyVisibilityFilter($auctionQuery);
 
             $auctions = $auctionQuery->limit(24)->get();
 
@@ -1670,6 +1581,8 @@ class AuctionController extends ApiController
     public function listSoon(Request $request)
 
     {
+        $this->authenticateFromBearer($request);
+
 
         Schema::table('actives', function (Blueprint $table) {
 
@@ -1747,14 +1660,12 @@ class AuctionController extends ApiController
 
             ->where("auctions.auction_status_id","=",7)
 
-            ->where(function ($query) {
-                $query->where('actives.requires_academy_access', '=', false)
-                      ->orWhereNull('actives.requires_academy_access');
-            })
 
             ->groupBy("auctions.id");
 
 
+
+            $this->applyAcademyVisibilityFilter($auctionQuery);
 
         $auctions = $auctionQuery->limit(24)->get();
 
@@ -1822,10 +1733,6 @@ class AuctionController extends ApiController
 
             ->where("auctions.auction_status_id","=",7)
 
-            ->where(function ($query) {
-                $query->where('actives.requires_academy_access', '=', false)
-                      ->orWhereNull('actives.requires_academy_access');
-            })
 
             ->groupBy("auctions.id");
 
@@ -1910,6 +1817,8 @@ class AuctionController extends ApiController
     public function listOffers(Request $request)
 
     {
+        $this->authenticateFromBearer($request);
+
 
         Schema::table('actives', function (Blueprint $table) {
 
@@ -1989,10 +1898,6 @@ class AuctionController extends ApiController
 
             ->whereBetween('auctions.end_date',[Carbon::now(),Carbon::now()->startOfMonth()->add(1,'month')])
 
-            ->where(function ($query) {
-                $query->where('actives.requires_academy_access', '=', false)
-                      ->orWhereNull('actives.requires_academy_access');
-            })
 
             ->groupBy("auctions.id");
 
@@ -2005,6 +1910,8 @@ class AuctionController extends ApiController
         });
 
 
+
+            $this->applyAcademyVisibilityFilter($auctionQuery);
 
         $auctions = $auctionQuery->get();
 
@@ -2081,6 +1988,8 @@ class AuctionController extends ApiController
     public function listFinished(Request $request)
 
     {
+        $this->authenticateFromBearer($request);
+
 
         $auctionQuery = Auction::with(['bids', 'last_bid', 'offers', 'last_offer'])
 
@@ -2138,10 +2047,6 @@ class AuctionController extends ApiController
 
             ->wherein('auctions.auction_status_id',[3,5,6])
 
-            ->where(function ($query) {
-                $query->where('actives.requires_academy_access', '=', false)
-                      ->orWhereNull('actives.requires_academy_access');
-            })
 
             //->take(30)
 
@@ -2208,6 +2113,8 @@ class AuctionController extends ApiController
             });
 
 
+
+            $this->applyAcademyVisibilityFilter($auctionQuery);
 
         $auctions = $auctionQuery->get();
 
@@ -2404,6 +2311,80 @@ class AuctionController extends ApiController
     }
 
 
+
+
+    /**
+     * Authenticate JWT from Authorization header when the route has no userRequired middleware.
+     */
+    private function authenticateFromBearer(Request $request): void
+    {
+        try {
+            $token = null;
+
+            if ($request->hasHeader('Authorization') || $request->hasHeader('authorization')) {
+                $authHeader = $request->header('Authorization') ?? $request->header('authorization');
+
+                if (preg_match('/Bearer\s+(.*)$/i', $authHeader, $matches)) {
+                    $token = $matches[1];
+                } else {
+                    $token = trim($authHeader);
+                }
+            }
+
+            if ($token) {
+                $user = JWTAuth::setToken($token)->authenticate();
+                if ($user) {
+                    auth()->setUser($user);
+                }
+            }
+        } catch (\Exception $e) {
+            // Public routes remain accessible without authentication.
+        }
+    }
+
+    /**
+     * Whether the current (or given) platform user is registered in Academy.
+     */
+    private function userIsAcademyStudent($user = null): bool
+    {
+        $user = $user ?: Auth::user();
+        if (!$user) {
+            return false;
+        }
+
+        $userId = $user->id ?? null;
+        $userEmail = $user->email ?? null;
+        if (!$userId && !$userEmail) {
+            return false;
+        }
+
+        return DB::table('academy_students')
+            ->where(function ($query) use ($userId, $userEmail) {
+                if ($userId) {
+                    $query->where('user_id', $userId);
+                }
+                if ($userEmail) {
+                    $query->orWhere(DB::raw('LOWER(email)'), '=', strtolower(trim($userEmail)));
+                }
+            })
+            ->whereNull('deleted_at')
+            ->exists();
+    }
+
+    /**
+     * Hide Academy-only actives unless the requester is an Academy student.
+     */
+    private function applyAcademyVisibilityFilter($auctionQuery): void
+    {
+        if ($this->userIsAcademyStudent()) {
+            return;
+        }
+
+        $auctionQuery->where(function ($query) {
+            $query->where('actives.requires_academy_access', '=', false)
+                  ->orWhereNull('actives.requires_academy_access');
+        });
+    }
 
     public function saveLatLng(Request $request)
 

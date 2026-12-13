@@ -243,7 +243,6 @@ class ActiveController extends ApiController
         }
     }
 
-
     public function duplicate(Request $request, $id)
     {
         $active = Active::find($id);
@@ -310,6 +309,12 @@ class ActiveController extends ApiController
         if (array_key_exists('cadastral_reference', $data)) {
             $reference = strtoupper(preg_replace('/\s+/', '', trim((string) $data['cadastral_reference'])));
             $data['cadastral_reference'] = strlen($reference) >= 14 ? substr($reference, 0, 50) : null;
+        }
+
+        foreach (['requires_academy_access', 'refund'] as $boolField) {
+            if (array_key_exists($boolField, $data)) {
+                $data[$boolField] = filter_var($data[$boolField], FILTER_VALIDATE_BOOLEAN);
+            }
         }
 
         return $data;

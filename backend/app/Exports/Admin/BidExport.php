@@ -29,13 +29,18 @@ class BidExport implements FromCollection, WithColumnFormatting, WithColumnWidth
 		$bidsQuery = Bid::select(
 			"bids.*",
 			"auctions.id as reference",
+			"auctions.auto",
+			"auctions.title as auction_title",
 			"users.username",
 			"users.firstname",
 			"users.lastname",
-			"users.document_number"
+			"users.document_number",
+			"users.email",
+			"users.phone"
 		)
 		->join("auctions", "auctions.id", "=", "bids.auction_id")
 		->join("users", "users.id", "=", "bids.user_id")
+		->where("auctions.auction_type_id", 1)
 		->orderBy("bids.id", "asc");
 
 		if ($this->user_id) {

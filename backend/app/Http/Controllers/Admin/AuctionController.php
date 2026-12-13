@@ -1272,6 +1272,17 @@ class AuctionController extends ApiController
                 );
                 break;
 
+            case 'bids':
+                $filename = composeFilename([
+                    config('app.name'),
+                    'Pujas',
+                ], 'xlsx');
+
+                return \Maatwebsite\Excel\Facades\Excel::download(
+                    new \App\Exports\Admin\BidExport, $filename
+                );
+                break;
+
             default:
                 $this->code = ResponseAlias::HTTP_BAD_REQUEST;
                 return $this->sendResponse();
