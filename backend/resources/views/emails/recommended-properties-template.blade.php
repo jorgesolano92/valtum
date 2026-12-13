@@ -534,7 +534,7 @@
           <tr>
             <td align="center" style="padding: 20px 40px 20px 40px;" class="mobile-padding">
               <a href="{{ brand_url('?utm_source=email+mk&utm_campaign=junio&utm_id=0001&utm_content=home') }}" target="_blank" style="text-decoration: none; display: block;">
-                <img src="{{ brand_asset('email_logo') ?: url('/email_assets/logo.jpg') }}" alt="{{ config('brand.name') }}" width="200" style="display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; border: 0; outline: none; text-decoration: none;" class="mobile-img" />
+                <img src="{{ brand_asset('email_logo') ?: url('/email_assets/logo.jpg') }}" alt="{{ config('brand.name') }}" width="120" style="display: block; width: 120px; max-width: 120px; height: auto; margin: 0 auto; border: 0; outline: none; text-decoration: none;" />
               </a>
             </td>
           </tr>
