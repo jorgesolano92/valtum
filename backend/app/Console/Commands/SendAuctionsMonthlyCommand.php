@@ -150,6 +150,11 @@ class SendAuctionsMonthlyCommand extends Command
             ->where('start_date', '<=', $dateNow)
             ->where('end_date', '>=', $dateNow);
 
+        // Las inversiones privadas (solo por enlace) nunca se envian en el boletin
+        if (Auction::hasPrivateColumns()) {
+            $query->where('is_private', false);
+        }
+
         // Filtrar por ubicación (provincias)
         if (!empty($interests['ubicacion']) && is_array($interests['ubicacion'])) {
             $provinceIds = array_map('intval', $interests['ubicacion']);

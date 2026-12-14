@@ -278,6 +278,7 @@ class AcademyController extends ApiController
             $auctions = Auction::with(['bids', 'last_bid', 'offers', 'last_offer'])
                 ->join('actives', 'auctions.active_id', '=', 'actives.id')
                 ->where('actives.requires_academy_access', '=', true)
+                ->when(Auction::hasPrivateColumns(), fn ($q) => $q->where('auctions.is_private', false))
                 ->whereIn('auctions.auction_status_id', [
                     AuctionStatus::ONGOING,
                     AuctionStatus::SOON,

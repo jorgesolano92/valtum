@@ -21,7 +21,7 @@ return [
 
     /*
     | Comma-separated list in CORS_ALLOWED_ORIGINS.
-    | Defaults include brand URL + Oportunalia hosts for local/prod parity.
+    | Defaults include brand URL for local/prod parity.
     */
     'allowed_origins' => array_values(array_filter(array_map(
         'trim',
@@ -31,11 +31,8 @@ return [
                 '*',
                 'localhost',
                 'http://localhost:4200',
-                'https://www.oportunalia.com',
-                'https://oportunalia.com',
-                'http://test.oportunalia.com',
-                'https://test.oportunalia.com',
-                rtrim(env('BRAND_URL', env('APP_URL', 'https://oportunalia.com')), '/'),
+                rtrim(env('BRAND_URL', env('APP_URL', 'https://valtumactivos.com')), '/'),
+                'https://www.valtumactivos.com',
             ])
         ))
     ))),

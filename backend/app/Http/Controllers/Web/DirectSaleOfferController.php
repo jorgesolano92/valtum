@@ -46,6 +46,11 @@ class DirectSaleOfferController extends ApiController
 
 
 
+        if ($auction && !$auction->canBeAccessedBy(Auth::user(), $request)) {
+            $this->code = ResponseAlias::HTTP_NOT_FOUND;
+            return $this->sendResponse();
+        }
+
         $dateNow = new \DateTime();
 
         $dateStartAuction = new \DateTime($auction->start_date);

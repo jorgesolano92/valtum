@@ -73,6 +73,7 @@ export class PropertyComponent implements OnInit, AfterViewInit, OnDestroy {
   public featuredProperties: any[];
   public agent: any;
   public selectedImage: Blob;
+  public selectedDepositFileName = '';
   public mortgageForm: UntypedFormGroup;
   public depositForm: UntypedFormGroup;
   public bidForm: UntypedFormGroup;
@@ -278,8 +279,37 @@ export class PropertyComponent implements OnInit, AfterViewInit, OnDestroy {
     this.bidForm.setValue({ representation_id: representationId });
   }
 
-  public onFileChange(ev) {
-    this.selectedImage = ev.target.files[0];
+  public onFileChange(ev: Event) {
+    const input = ev.target as HTMLInputElement;
+    const file = input.files?.[0];
+    this.selectedImage = file;
+    this.selectedDepositFileName = file?.name ?? '';
+    if (file) {
+      this.depositForm.patchValue({ file });
+      this.depositForm.get('file')?.updateValueAndValidity();
+    }
+    this.cdr.markForCheck();
+  }
+
+  public resolveDocumentUrl(path?: string | null): string {
+    if (!path) {
+      return '';
+    }
+    if (/^https?:\/\//i.test(path)) {
+      try {
+        const parsed = new URL(path);
+        if (parsed.pathname.startsWith('/documents/')) {
+          return parsed.pathname + parsed.search;
+        }
+      } catch {
+        return path;
+      }
+      return path;
+    }
+    if (path.startsWith('/')) {
+      return path;
+    }
+    return `/documents/${path.replace(/^\/+/, '')}`;
   }
 
   public transform(value: string): SafeHtml {

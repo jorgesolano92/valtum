@@ -273,7 +273,9 @@
                         <div fxLayout="row wrap my-bid" *ngIf="!property.deposit_valid" class="file-upload">
                           <mat-label for="fileInput">Subir justificante de depósito:</mat-label>
                           <input type="file" id="fileInput" (change)="onFileChange($event)" formControlName="file" data-max-size="2048" type="file" accept=".png,.jpeg,.jpg,.pdf" class="file-input" />
-                          <button mat-raised-button color="primary" (click)="fileInput.click()">Seleccionar archivo</button>
+                          <button mat-raised-button color="primary" type="button" (click)="fileInput.click()">
+                            {{ selectedDepositFileName || 'Seleccionar archivo' }}
+                          </button>
                         </div>
 
                         <button mat-raised-button color="primary" (click)="onDepositFormSubmit(depositForm.value)" type="button" class="btn-primary">Enviar comprobante</button>
@@ -482,10 +484,10 @@
                   <div *ngIf="!this.userService.isLoggedIn">Para consultar el documento debes <a href="/login?redirect={{this.route.snapshot.url}}">iniciar sesión</a></div>
                   <div *ngIf="this.userService.isLoggedIn">
                     <span *ngIf="property?.technical_archive?.path">
-                      Consulta el documento completo en <a href="/documents/{{property?.technical_archive.path}}" target="_blank">Especificaciones técnicas</a>
+                      Consulta el documento completo en <a [href]="resolveDocumentUrl(property?.technical_archive?.path)" target="_blank" rel="noopener">Especificaciones técnicas</a>
                     </span>
                     <span *ngIf="property?.technical_archive_two?.path">
-                      Consulta el documento completo en <a href="/documents/{{property?.technical_archive_two.path}}" target="_blank">Especificaciones técnicas </a>
+                      Consulta el documento completo en <a [href]="resolveDocumentUrl(property?.technical_archive_two?.path)" target="_blank" rel="noopener">Especificaciones técnicas </a>
                     </span>
                   </div>
                 </mat-card>
@@ -497,10 +499,10 @@
                   <div *ngIf="!this.userService.isLoggedIn">Para consultar el documento debes <a href="/login?redirect={{this.route.snapshot.url}}">iniciar sesión</a></div>
                   <div *ngIf="this.userService.isLoggedIn">
                     <span *ngIf="property?.land_registry_archive?.path">
-                      Consulta el documento completo <a href="/documents/{{property?.land_registry_archive.path}}" target="_blank">Documentación</a>
+                      Consulta el documento completo <a [href]="resolveDocumentUrl(property?.land_registry_archive?.path)" target="_blank" rel="noopener">Documentación</a>
                     </span>
                     <span *ngIf="property?.land_registry_archive_two?.path">
-                      Consulta el documento completo <a href="/documents/{{property?.land_registry_archive_two.path}}" target="_blank">Documentación</a>
+                      Consulta el documento completo <a [href]="resolveDocumentUrl(property?.land_registry_archive_two?.path)" target="_blank" rel="noopener">Documentación</a>
                     </span>
                   </div>
                 </mat-card>
@@ -522,10 +524,10 @@
                   <div *ngIf="!this.userService.isLoggedIn">Para consultar el documento debes <a href="/login?redirect={{this.route.snapshot.url}}">iniciar sesión</a></div>
                   <div *ngIf="this.userService.isLoggedIn">
                     <span *ngIf="property?.conditions_archive?.path">
-                      Consulta el documento completo <a href="/documents/{{property?.conditions_archive.path}}" target="_blank">Condiciones particulares</a>
+                      Consulta el documento completo <a [href]="resolveDocumentUrl(property?.conditions_archive?.path)" target="_blank" rel="noopener">Condiciones particulares</a>
                     </span>
                     <span *ngIf="property?.conditions_archive_two?.path">
-                      Consulta el documento completo <a href="/documents/{{property?.conditions_archive_two.path}}" target="_blank">Condiciones particulares</a>
+                      Consulta el documento completo <a [href]="resolveDocumentUrl(property?.conditions_archive_two?.path)" target="_blank" rel="noopener">Condiciones particulares</a>
                     </span>
                   </div>
 

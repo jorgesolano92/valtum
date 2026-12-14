@@ -106,20 +106,22 @@ Route::group([
     Route::get('auction', [\App\Http\Controllers\Admin\AuctionController::class, 'listAll']);
     Route::post('auction', [\App\Http\Controllers\Admin\AuctionController::class, 'create']);
     Route::get('auction/status', [\App\Http\Controllers\Admin\AuctionStatusController::class, 'list']);
+    // Static segments before `auction/{id}/…` so `/auction/export/bids` is not captured as id=export.
+    Route::get('auction/export/{type}', [\App\Http\Controllers\Admin\AuctionController::class, 'export']);
+    Route::get('auction/duplicate/{id}', [\App\Http\Controllers\Admin\AuctionController::class, 'duplicate']);
     Route::get('auction/{id}', [\App\Http\Controllers\Admin\AuctionController::class, 'detail']);
     Route::get('auction/{id}/bids', [\App\Http\Controllers\Admin\AuctionController::class, 'bids']);
     Route::get('auction/{id}/history', [\App\Http\Controllers\Admin\AuctionController::class, 'history']);
     Route::get('auction/{id}/deposits', [\App\Http\Controllers\Admin\AuctionController::class, 'deposits']);
     Route::get('auction/{id}/activity', [\App\Http\Controllers\Admin\AuctionController::class, 'activity']);
     Route::put('auction/{id}/featured', [\App\Http\Controllers\Admin\AuctionController::class, 'featured']);
+    Route::post('auction/{id}/private-key', [\App\Http\Controllers\Admin\AuctionController::class, 'regeneratePrivateKey']);
     Route::put('auction/{id}/asignado', [\App\Http\Controllers\Admin\AuctionController::class, 'asignado']);
     Route::post('auction/{id}', [\App\Http\Controllers\Admin\AuctionController::class, 'edit']);
     Route::delete('auction/{id}', [\App\Http\Controllers\Admin\AuctionController::class, 'delete']);
     Route::get('auction/{id}/final_report', [\App\Http\Controllers\Admin\AuctionController::class, 'report']);
     Route::get('auction/{id}/direct_sale_final_report', [\App\Http\Controllers\Admin\AuctionController::class, 'direct_sale_report']);
     Route::get('auction/{id}/cesion_final_report', [\App\Http\Controllers\Admin\AuctionController::class, 'cesion_report']);
-    Route::get('auction/export/{type}', [\App\Http\Controllers\Admin\AuctionController::class, 'export']);
-    Route::get('auction/duplicate/{id}', [\App\Http\Controllers\Admin\AuctionController::class, 'duplicate']);
     Route::put('auction/{id}/deletedocument', [\App\Http\Controllers\Admin\AuctionController::class, 'deleteDocument']);
 
     Route::get('credit-assignment/{id}/final_report', [\App\Http\Controllers\Admin\AuctionController::class, 'credit_report']);

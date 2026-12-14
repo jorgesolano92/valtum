@@ -36,11 +36,12 @@ class DirectSaleOfferController extends ApiController
 {
     public function __construct()
     {
+        $brandSite = parse_url(brand_url(), PHP_URL_HOST) ?: brand_url();
         $this->description = nl2br("Venta directa de la propiedad y no dejes pasar esta oportunidad.
             Situado en la prestigiosa Urbanización Sometimes, en la zona de Can Pastilla, este terreno se encuentra a escasos pasos del mar, ofreciendo un entorno privilegiado para la construcción de una vivienda unifamiliar o un proyecto residencial exclusivo. 
             La zona es conocida por su tranquilidad, proximidad a playas de arena blanca y excelente conexión con el centro de Palma y el aeropuerto. Además, cuenta con una amplia oferta de servicios, incluyendo restaurantes, tiendas y centros educativos, lo que la convierte en una ubicación ideal tanto para residencia habitual como para inversión
             La parcela dispone de una superficie de 600 m² y permite la edificación de una vivienda unifamiliar.
-            Para más información, te invitamos a visitar www.oportunalia.com");
+            Para más información, te invitamos a visitar {$brandSite}");
     }
     /**
      * Returns a list of the resource.
@@ -62,6 +63,7 @@ class DirectSaleOfferController extends ApiController
             auctions.appraisal_value,
             auctions.auction_status_id,
             auctions.featured,
+            " . \App\Models\Auction::privateSelectSql() . ",
             auctions.asignado,
             auctions.dontshowtimer,
             auctions.link_rewrite,
@@ -140,6 +142,7 @@ class DirectSaleOfferController extends ApiController
             'featured' => '',
             'asignado' => '',
             'dontshowtimer' => '',
+            'is_private' => '',
             'link_rewrite' => 'required|string',
             'meta_title' => 'nullable|string',
             'meta_description' => 'nullable|string',
@@ -289,10 +292,13 @@ class DirectSaleOfferController extends ApiController
             ));
 
             $this->code = ResponseAlias::HTTP_CREATED;
+            // private-link: create returns the new id
+            $this->response = ['id' => $auction->id];
+            $this->total = 1;
 
             $active = Active::find($request->get('active_id'));
 
-            if ($values['auction_status_id'] == AuctionStatus::ONGOING && !$active->requires_academy_access) {
+            if ($values['auction_status_id'] == AuctionStatus::ONGOING && !$active->requires_academy_access && !$auction->is_private) {
                 $this->syncWithFotocasa($auction);
             }
         }
@@ -340,6 +346,7 @@ class DirectSaleOfferController extends ApiController
             auctions.conditions_archive_two_id,
             auctions.views,
             auctions.featured,
+                " . \App\Models\Auction::privateSelectSql(true) . ",
             auctions.asignado,
             auctions.dontshowtimer,
             auctions.link_rewrite,
@@ -362,6 +369,11 @@ class DirectSaleOfferController extends ApiController
         ->count();
 
         $auction->public_path = url('/subasta/'.$auction->link_rewrite);
+
+        if (Auction::hasPrivateColumns()) {
+            $auction->makeVisible('private_key');
+            $auction->private_url = $auction->privateUrl();
+        }
 
         $this->response = AuctionResource::make($auction);
         $this->total = 1;
@@ -491,6 +503,7 @@ class DirectSaleOfferController extends ApiController
             'featured' => '',
             'asignado' => '',
             'dontshowtimer' => '',
+            'is_private' => '',
             'link_rewrite' => 'required|string',
             'meta_title' => 'nullable|string',
             'meta_description' => 'nullable|string',
@@ -675,7 +688,7 @@ class DirectSaleOfferController extends ApiController
 
             $active = Active::find($auction->active_id);
 
-            if ($values['auction_status_id'] == AuctionStatus::ONGOING && !$active->requires_academy_access) {
+            if ($values['auction_status_id'] == AuctionStatus::ONGOING && !$active->requires_academy_access && !$auction->is_private) {
                 $this->syncWithFotocasa($auction);
             } elseif (\App\Services\FotocasaMapper::enabled()) {
                 $response = Http::withHeaders([
@@ -1095,7 +1108,7 @@ class DirectSaleOfferController extends ApiController
                 "PropertyContactInfo" => [
                     [  
                         "TypeId" => 1, 
-                        "Value" => "info@oportunalia.com" 
+                        "Value" => brand_email('contact')
                     ],
                     [  
                         "TypeId" => 2, 

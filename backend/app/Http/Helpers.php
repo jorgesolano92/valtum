@@ -149,7 +149,7 @@ if (!function_exists('brand_slug')) {
 
 	function brand_slug(): string
 	{
-		return config('brand.slug', 'oportunalia');
+		return config('brand.slug', 'valtum');
 	}
 }
 
@@ -196,7 +196,7 @@ if (!function_exists('brand_color_primary')) {
 
 	function brand_color_primary(): string
 	{
-		return config('brand.colors.primary', '#21B6B0');
+		return config('brand.colors.primary', '#1D2532');
 	}
 }
 
@@ -204,6 +204,6 @@ if (!function_exists('brand_color_accent')) {
 
 	function brand_color_accent(): string
 	{
-		return config('brand.colors.accent', '#DF5E46');
+		return config('brand.colors.accent', '#B0946A');
 	}
 }

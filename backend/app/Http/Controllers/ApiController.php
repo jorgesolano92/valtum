@@ -184,7 +184,7 @@ class ApiController extends Controller
 
             // return $auctions[0]->active;
 
-            /*Mail::to("info@oportunalia.com")
+            /*Mail::to(brand_email('contact'))
                 ->send(new RecommendedProperties($user, $auctions));
 
             Mail::to("inesizuzquiza@zelsior.es")

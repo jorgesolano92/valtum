@@ -40,6 +40,11 @@ class BidController extends ApiController
             return $this->sendResponse();
         }
 
+        if ($auction && !$auction->canBeAccessedBy(Auth::user(), $request)) {
+            $this->code = ResponseAlias::HTTP_NOT_FOUND;
+            return $this->sendResponse();
+        }
+
         $dateNow = Carbon::now()->setTimezone('Europe/Madrid');
         $dateStartAuction = Carbon::parse($auction->start_date);
         // $dateStartAuction = new \DateTime($auction->start_date);

@@ -260,7 +260,12 @@ return [
     'bids' => [
 
         'id' => 'ID',
+        'username' => 'Nombre de usuario',
+        'firstname' => 'Nombre',
+        'lastname' => 'Apellidos',
         'user_id' => 'Id usuario',
+        'document_number' => 'NIF/CIF',
+        'reference' => 'Referencia de subasta',
         'auction_id' => 'Id subasta',
         'representation_id' => 'Id tercero',
         'import' => 'Importe',

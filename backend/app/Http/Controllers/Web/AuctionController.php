@@ -419,7 +419,7 @@ class AuctionController extends ApiController
 
         // Filtrar inversiones solo visibles para Academy
 
-        $this->applyAcademyVisibilityFilter($auctionQuery);
+        $this->applyPublicVisibilityFilters($auctionQuery, $request);
 
 
 
@@ -767,6 +767,13 @@ class AuctionController extends ApiController
         // Verificar acceso si el activo es solo Academy
         $this_auction = Auction::with('activo')->where('link_rewrite', $guid)->first();
 
+        // Subasta privada: solo con la clave del enlace (?key=), admin o usuario que ya participo
+        if ($this_auction && !$this_auction->canBeAccessedBy(Auth::user(), $request)) {
+            $this->code = ResponseAlias::HTTP_NOT_FOUND;
+            return $this->sendResponse();
+        }
+
+
         if ($this_auction && $this_auction->activo && $this_auction->activo->requires_academy_access) {
             if (!$this->userIsAcademyStudent()) {
                 $this->code = ResponseAlias::HTTP_FORBIDDEN;
@@ -778,6 +785,7 @@ class AuctionController extends ApiController
         $this_auction->views++;
 
         $this_auction->save();
+        $auction->is_private = (bool) $this_auction->is_private;
 
 
 
@@ -1048,6 +1056,12 @@ class AuctionController extends ApiController
     public function createDeposit($guid, Request $request)
 
     {
+        $privateGuard = Auction::where('link_rewrite', $guid)->first();
+        if ($privateGuard && !$privateGuard->canBeAccessedBy(Auth::user(), $request)) {
+            $this->code = ResponseAlias::HTTP_NOT_FOUND;
+            return $this->sendResponse();
+        }
+
 
         $validator = Validator::make($request->all(), [
 
@@ -1197,6 +1211,11 @@ class AuctionController extends ApiController
 
 
 
+        if ($auction && !$auction->canBeAccessedBy(Auth::user(), $request)) {
+            $this->code = ResponseAlias::HTTP_NOT_FOUND;
+            return $this->sendResponse();
+        }
+
         $fav = Favorite::where('user_id', Auth::id())
 
             ->where('auction_id', $auction->id)
@@ -1253,6 +1272,11 @@ class AuctionController extends ApiController
 
             return $this->sendResponse();
 
+        }
+
+        if ($this_auction && !$this_auction->canBeAccessedBy(Auth::user(), $request)) {
+            $this->code = ResponseAlias::HTTP_NOT_FOUND;
+            return $this->sendResponse();
         }
 
         $this_auction->save();
@@ -1388,6 +1412,8 @@ class AuctionController extends ApiController
 
 
 
+        $this->applyPublicVisibilityFilters($auctionQuery, $request);
+
         $auctions = $auctionQuery->limit(24)->get();
 
 
@@ -1461,6 +1487,8 @@ class AuctionController extends ApiController
 
 
 
+        $this->applyPublicVisibilityFilters($auctionQuery, $request);
+
         $auctions = $auctionQuery->limit(24)->get();
 
         }
@@ -1501,7 +1529,7 @@ class AuctionController extends ApiController
             ->groupBy("auctions.id")
             ->orderBy("auctions.end_date", "asc");
 
-            $this->applyAcademyVisibilityFilter($auctionQuery);
+            $this->applyPublicVisibilityFilters($auctionQuery, $request);
 
             $auctions = $auctionQuery->limit(24)->get();
 
@@ -1665,7 +1693,7 @@ class AuctionController extends ApiController
 
 
 
-            $this->applyAcademyVisibilityFilter($auctionQuery);
+            $this->applyPublicVisibilityFilters($auctionQuery, $request);
 
         $auctions = $auctionQuery->limit(24)->get();
 
@@ -1737,6 +1765,8 @@ class AuctionController extends ApiController
             ->groupBy("auctions.id");
 
 
+
+        $this->applyPublicVisibilityFilters($auctionQuery, $request);
 
         $auctions = $auctionQuery->limit(24)->get();
 
@@ -1911,7 +1941,7 @@ class AuctionController extends ApiController
 
 
 
-            $this->applyAcademyVisibilityFilter($auctionQuery);
+            $this->applyPublicVisibilityFilters($auctionQuery, $request);
 
         $auctions = $auctionQuery->get();
 
@@ -2114,7 +2144,7 @@ class AuctionController extends ApiController
 
 
 
-            $this->applyAcademyVisibilityFilter($auctionQuery);
+            $this->applyPublicVisibilityFilters($auctionQuery, $request);
 
         $auctions = $auctionQuery->get();
 
@@ -2383,6 +2413,36 @@ class AuctionController extends ApiController
         $auctionQuery->where(function ($query) {
             $query->where('actives.requires_academy_access', '=', false)
                   ->orWhereNull('actives.requires_academy_access');
+        });
+    }
+
+    /**
+     * Academy + subastas privadas: filtros comunes de todos los listados publicos.
+     */
+    private function applyPublicVisibilityFilters($auctionQuery, $request = null): void
+    {
+        $this->applyAcademyVisibilityFilter($auctionQuery);
+        $this->applyPrivateVisibilityFilter($auctionQuery, $request);
+    }
+
+    /**
+     * Oculta las subastas privadas (auctions.is_private) de los listados publicos.
+     * Se mantienen en "mis pujas / mis ofertas / favoritos" del propio usuario.
+     */
+    private function applyPrivateVisibilityFilter($auctionQuery, $request = null): void
+    {
+        if (!Auction::hasPrivateColumns()) {
+            return;
+        }
+
+        if ($request && Auth::id() && ($request->input('interacted') || $request->input('bidded')
+            || $request->input('offered') || $request->input('favorites'))) {
+            return;
+        }
+
+        $auctionQuery->where(function ($query) {
+            $query->where('auctions.is_private', '=', false)
+                  ->orWhereNull('auctions.is_private');
         });
     }
 

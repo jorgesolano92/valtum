@@ -55,6 +55,10 @@ class AuctionResourceWeb extends JsonResource
                 'description_archive' => (new ArchiveResource($this->whenLoaded('descriptionArchive'))),
                 'land_registry_archive' => (new ArchiveResource($this->whenLoaded('landRegistryArchive'))),
                 'conditions_archive' => (new ArchiveResource($this->whenLoaded('conditionsArchive'))),
+                'technical_archive_two' => (new ArchiveResource($this->whenLoaded('technicalArchiveTwo'))),
+                'description_archive_two' => (new ArchiveResource($this->whenLoaded('descriptionArchiveTwo'))),
+                'land_registry_archive_two' => (new ArchiveResource($this->whenLoaded('landRegistryArchiveTwo'))),
+                'conditions_archive_two' => (new ArchiveResource($this->whenLoaded('conditionsArchiveTwo'))),
             ],
         );
     }

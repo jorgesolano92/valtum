@@ -44,24 +44,7 @@ class UploadToFotocasa extends Command
     {
         parent::__construct();
         $this->active_id = null;
-        $this->description = nl2br("Somos OPORTUNALIA, entidad especializada en la realización de activos procedente de ejecuciones hipotecaria y procedimientos concursales.
-         
-        INFORMACIÓN DE INTERÉS:
-        •              Inmueble procedente de ejecución hipotecaria en fase de cesión de remate
-        •              Operación no hipotecable
-        •              Visitas no disponibles
-        •              Situación posesoria desconocida
-        •              Deudas pendientes asociadas al inmueble desconocidas y asumidas por el adquirente (ejemplo IBI, tasas de basura, comunidad de propietarios…)
-        •              Impuestos transmisión asumidos por el adquirente
-        •              Nuestro equipo legal podrá tramitar el procedimiento judicial hasta la obtención de las llaves (consulta nuestros precios)
-         
-        ¿Quieres saber más? Regístrate de forma gratuita en nuestra página web para estar al día de las oportunidades de inversión que vamos publicando y poder presentar tu oferta. En la web podrás acceder a la información del activo (certificación catastral, dirección…)
-         
-        Contacta con nosotros y te explicaremos el procedimiento.
-         
-        Te acompañaremos hasta la toma de posesión.
-         
-        Para más información accede a nuestra página web www.oportunalia.com o mándanos un email a nuestro correo info@oportunalia.com o llámanos a nuestro teléfono 91 125 45 30.");
+        $this->description = brand_listing_description();
     }
 
     /**
@@ -76,7 +59,9 @@ class UploadToFotocasa extends Command
             return 0;
         }
 
-        $auctions = Auction::where('background',1)->limit(4)->get();
+        $auctions = Auction::where('background',1)
+            ->when(Auction::hasPrivateColumns(), fn ($q) => $q->where('is_private', false))
+            ->limit(4)->get();
 
         foreach ($auctions as $auction) {
             try {
@@ -231,7 +216,7 @@ class UploadToFotocasa extends Command
                 "PropertyContactInfo" => [
                     [  
                         "TypeId" => 1, 
-                        "Value" => "info@oportunalia.com" 
+                        "Value" => brand_email('contact')
                     ],
                     [  
                         "TypeId" => 2, 

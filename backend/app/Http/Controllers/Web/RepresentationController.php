@@ -68,10 +68,12 @@ class RepresentationController extends ApiController
 
     public function create(Request $request)
     {
+        $isCompany = (int) $request->input('representation_type_id') === 2;
         $validator = Validator::make($request->all(), [
             'alias' => 'required|string',
             'firstname' => 'required|string',
-            'lastname' => 'required|string',
+            // Empresa has no surnames in the UI; Individual still requires lastname.
+            'lastname' => $isCompany ? 'nullable|string' : 'required|string',
             'document_number' => ['required', new Dni()],
             'file' => 'required|mimes:jpg,jpeg,png,pdf',
             'address' => 'required|string',
@@ -95,8 +97,11 @@ class RepresentationController extends ApiController
                 "path" => $file
             ]);
 
+            $payload = Arr::except($validator->validated(), 'file');
+            $payload['lastname'] = $payload['lastname'] ?? '';
+
             $representation = Representation::create(array_merge(
-                Arr::except($validator->validated(), 'file'),
+                $payload,
                 [
                     'guid' => (string) Str::uuid(),
                     'archive_id' => $archive->id,
@@ -182,10 +187,11 @@ class RepresentationController extends ApiController
             return $this->sendResponse();
         }
 
+        $isCompany = (int) $request->input('representation_type_id') === 2;
         $validator = Validator::make($request->all(), [
             'alias' => 'required|string',
             'firstname' => 'required|string',
-            'lastname' => 'required|string',
+            'lastname' => $isCompany ? 'nullable|string' : 'required|string',
             'file' => 'nullable|mimes:jpg,jpeg,png,pdf',
             'document_number' => ['required', new Dni()],
             'address' => 'required|string',
@@ -211,8 +217,11 @@ class RepresentationController extends ApiController
                 ]);
             }
 
+            $payload = Arr::except($validator->validated(), 'file');
+            $payload['lastname'] = $payload['lastname'] ?? '';
+
             $values = array_merge(
-                Arr::except($validator->validated(), 'file'),
+                $payload,
                 $request->hasFile("file") ? ['archive_id' => $archive->id] : [],
             );
 

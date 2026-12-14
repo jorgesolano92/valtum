@@ -36,24 +36,7 @@ class CesionController extends ApiController
 {
     public function __construct()
     {
-        $this->description = nl2br("Somos OPORTUNALIA, entidad especializada en la realización de activos procedente de ejecuciones hipotecaria y procedimientos concursales.
-         
-        INFORMACIÓN DE INTERÉS:
-        •              Inmueble procedente de ejecución hipotecaria en fase de cesión de remate
-        •              Operación no hipotecable
-        •              Visitas no disponibles
-        •              Situación posesoria desconocida
-        •              Deudas pendientes asociadas al inmueble desconocidas y asumidas por el adquirente (ejemplo IBI, tasas de basura, comunidad de propietarios…)
-        •              Impuestos transmisión asumidos por el adquirente
-        •              Nuestro equipo legal podrá tramitar el procedimiento judicial hasta la obtención de las llaves (consulta nuestros precios)
-         
-        ¿Quieres saber más? Regístrate de forma gratuita en nuestra página web para estar al día de las oportunidades de inversión que vamos publicando y poder presentar tu oferta. En la web podrás acceder a la información del activo (certificación catastral, dirección…)
-         
-        Contacta con nosotros y te explicaremos el procedimiento.
-         
-        Te acompañaremos hasta la toma de posesión.
-         
-        Para más información accede a nuestra página web www.oportunalia.com o mándanos un email a nuestro correo info@oportunalia.com o llámanos a nuestro teléfono 91 125 45 30.");
+        $this->description = brand_listing_description();
     }
     /**
      * Returns a list of the resource.
@@ -75,6 +58,7 @@ class CesionController extends ApiController
             auctions.appraisal_value,
             auctions.auction_status_id,
             auctions.featured,
+            " . \App\Models\Auction::privateSelectSql() . ",
             auctions.asignado,
             auctions.dontshowtimer,
             auctions.link_rewrite,
@@ -154,6 +138,7 @@ class CesionController extends ApiController
             'featured' => '',
             'asignado' => '',
             'dontshowtimer' => '',
+            'is_private' => '',
             'link_rewrite' => 'required|string',
             'meta_title' => 'nullable|string',
             'meta_description' => 'nullable|string',
@@ -305,10 +290,13 @@ class CesionController extends ApiController
             ));
 
             $this->code = ResponseAlias::HTTP_CREATED;
+            // private-link: create returns the new id
+            $this->response = ['id' => $auction->id];
+            $this->total = 1;
 
             $active = Active::find($request->get('active_id'));
 
-            if ($values['auction_status_id'] == AuctionStatus::ONGOING && !$active->requires_academy_access) {
+            if ($values['auction_status_id'] == AuctionStatus::ONGOING && !$active->requires_academy_access && !$auction->is_private) {
                 $this->syncWithFotocasa($auction);
             }
         }
@@ -356,6 +344,7 @@ class CesionController extends ApiController
             auctions.conditions_archive_two_id,
             auctions.views,
             auctions.featured,
+                " . \App\Models\Auction::privateSelectSql(true) . ",
             auctions.asignado,
             auctions.dontshowtimer,
             auctions.link_rewrite,
@@ -378,6 +367,11 @@ class CesionController extends ApiController
         ->count();
 
         $auction->public_path = url('/subasta/'.$auction->link_rewrite);
+
+        if (Auction::hasPrivateColumns()) {
+            $auction->makeVisible('private_key');
+            $auction->private_url = $auction->privateUrl();
+        }
 
         $this->response = AuctionResource::make($auction);
         $this->total = 1;
@@ -507,6 +501,7 @@ class CesionController extends ApiController
             'featured' => '',
             'asignado' => '',
             'dontshowtimer' => '',
+            'is_private' => '',
             'link_rewrite' => 'required|string',
             'meta_title' => 'nullable|string',
             'meta_description' => 'nullable|string',
@@ -692,7 +687,7 @@ class CesionController extends ApiController
 
             $active = Active::find($auction->active_id);
 
-            if ($values['auction_status_id'] == AuctionStatus::ONGOING && !$active->requires_academy_access) {
+            if ($values['auction_status_id'] == AuctionStatus::ONGOING && !$active->requires_academy_access && !$auction->is_private) {
                 $this->syncWithFotocasa($auction);
             } elseif (\App\Services\FotocasaMapper::enabled()) {
                 $response = Http::withHeaders([
@@ -1118,7 +1113,7 @@ class CesionController extends ApiController
                 "PropertyContactInfo" => [
                     [  
                         "TypeId" => 1, 
-                        "Value" => "info@oportunalia.com" 
+                        "Value" => brand_email('contact')
                     ],
                     [  
                         "TypeId" => 2, 

@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Oportunalia'),
+    'name' => env('APP_NAME', 'Valtum Activos'),
 
     /*
     |--------------------------------------------------------------------------
