@@ -48,10 +48,10 @@ return [
 
     'bank' => [
         'name' => env('BRAND_BANK_NAME', 'Abanca'),
-        'iban' => env('BRAND_BANK_IBAN', 'ES40 2080 3505 3230 4007 4715'),
+        'iban' => env('BRAND_BANK_IBAN', 'ES35 2080 3505 3530 4007 5240'),
         'swift' => env('BRAND_BANK_SWIFT', 'CAGLESMMXXX'),
         'name_deposit' => env('BRAND_BANK_NAME_DEPOSIT', 'Abanca'),
-        'iban_deposit' => env('BRAND_BANK_IBAN_DEPOSIT', 'ES40 2080 3505 3230 4007 4715'),
+        'iban_deposit' => env('BRAND_BANK_IBAN_DEPOSIT', 'ES35 2080 3505 3530 4007 5240'),
     ],
 
     'colors' => [
